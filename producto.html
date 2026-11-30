@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle del Producto | SUFODAP</title>
+  <link rel="icon" href="images/headicon.ico">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/sufodap.css">
+</head>
+<body class="main-layout position_head">
+  <header>
+    <div class="header">
+      <div class="container-fluid">
+        <div class="row align-items-center">
+          <div class="col-xl-3 col-lg-3 col-md-3 col-6 logo_section">
+            <div class="logo">
+              <a href="index.html"><img src="images/logo.png" alt="Logo SUFODAP"></a>
+            </div>
+          </div>
+          <div class="col-xl-9 col-lg-9 col-md-9 col-6">
+            <nav class="navigation navbar navbar-expand-md navbar-dark">
+              <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsSufodap" aria-controls="navbarsSufodap" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarsSufodap">
+                <ul class="navbar-nav ml-auto">
+                  <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                  <li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
+                  <li class="nav-item login_btn"><a class="nav-link" href="tienda.html">Tienda</a></li>
+                  <li class="nav-item"><a class="nav-link" href="shop.html">Lista de Productos</a></li>
+                  <li class="nav-item"><a class="nav-link" href="contact.html">Contáctanos</a></li>
+                </ul>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-5">
+    <div class="mb-4">
+      <a href="tienda.html" class="btn btn-outline-dark btn-sm" style="border-radius: 20px;">
+        <i class="fa fa-arrow-left mr-1"></i> Volver a la Tienda
+      </a>
+    </div>
+
+    <div id="detalleProducto" class="card shadow-sm border-0 p-4"></div>
+  </main>
+
+  <footer>
+    <div class="footer">
+      <div class="container">
+        <ul class="location_icon">
+          <li><i class="fa fa-map-marker" aria-hidden="true"></i><br>Bogotá - Colombia</li>
+          <li><a class="text-link" href="https://wa.me/573232661925" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><br>WhatsApp: +57 323 2661925</a></li>
+          <li><a class="text-link" href="tel:+573175775902"><i class="fa fa-phone"></i><br>Tel: +57 317 577 5902</a></li>
+          <li><a class="text-link" href="mailto:sufodapstore@gmail.com"><i class="fa fa-envelope"></i><br>sufodapstore@gmail.com</a></li>
+        </ul>
+      </div>
+      <div class="copyright">
+        <div class="container">
+          <p>SUFODAP © <span id="currentYear">2026</span> Todos los derechos reservados</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="js/catalogo-destacado.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const prod = PRODUCTOS_TIENDA.find(p => p.id === id) || PRODUCTOS_TIENDA[0];
+
+    document.title = prod.nombre + " | SUFODAP";
+    document.getElementById('detalleProducto').innerHTML = `
+      <div class="row align-items-center">
+        <div class="col-md-5 text-center mb-4 mb-md-0">
+          <img src="${prod.imagen}" alt="${prod.nombre}" class="img-fluid rounded" style="max-height: 360px; object-fit: contain;">
+        </div>
+        <div class="col-md-7">
+          <span class="badge badge-danger mb-2">${prod.categoria} · ${prod.marca}</span>
+          <h1 class="h2 font-weight-bold mb-3">${prod.nombre}</h1>
+          <p class="h3 text-danger font-weight-bold mb-3">${prod.precio}</p>
+          <p class="text-muted mb-4">${prod.descripcion}</p>
+          <ul class="list-unstyled mb-4 text-dark">
+            <li><i class="fa fa-check text-success mr-2"></i> Garantía directa con SUFODAP Colombia</li>
+            <li><i class="fa fa-truck text-success mr-2"></i> Envíos a Bogotá y a nivel nacional</li>
+            <li><i class="fa fa-wrench text-success mr-2"></i> Asesoría de compatibilidad y ensamble sin costo</li>
+          </ul>
+          <button class="btn btn-success btn-lg px-4" style="border-radius: 30px;" onclick="cotizarWhatsApp('${prod.nombre.replace(/'/g, "\\'")}')">
+            <i class="fab fa-whatsapp mr-2"></i> Pedir o Cotizar por WhatsApp
+          </button>
+        </div>
+      </div>
+    `;
+  </script>
+</body>
+</html> 

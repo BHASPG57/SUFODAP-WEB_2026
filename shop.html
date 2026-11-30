@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lista de Productos | SUFODAP</title>
+  <meta name="description" content="Lista completa de hardware, componentes, periféricos, portátiles y accesorios disponibles para cotizar en SUFODAP.">
+  <link rel="icon" href="images/headicon.ico">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/sufodap.css">
+</head>
+<body class="main-layout position_head">
+  <div class="loader_bg">
+    <div class="loader"><img src="images/carga.gif" alt="Cargando Lista"></div>
+  </div>
+
+  <header>
+    <div class="header">
+      <div class="container-fluid">
+        <div class="row align-items-center">
+          <div class="col-xl-3 col-lg-3 col-md-3 col-6 logo_section">
+            <div class="logo">
+              <a href="index.html"><img src="images/logo.png" alt="Logo SUFODAP"></a>
+            </div>
+          </div>
+          <div class="col-xl-9 col-lg-9 col-md-9 col-6">
+            <nav class="navigation navbar navbar-expand-md navbar-dark">
+              <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsSufodap" aria-controls="navbarsSufodap" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarsSufodap">
+                <ul class="navbar-nav ml-auto">
+                  <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                  <li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
+                  <li class="nav-item"><a class="nav-link" href="tienda.html">Tienda</a></li>
+                  <li class="nav-item login_btn"><a class="nav-link" href="shop.html">Lista de Productos</a></li>
+                  <li class="nav-item"><a class="nav-link" href="contact.html">Contáctanos</a></li>
+                </ul>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-5">
+    <div class="titlepage text-center mb-4">
+      <h2>Lista General de Productos</h2>
+      <p>Filtra por categoría o busca cualquier referencia y cotiza directamente por WhatsApp</p>
+    </div>
+
+    <div class="row mb-4">
+      <div class="col-md-6 mb-2">
+        <input type="text" id="buscadorLista" class="form-control" placeholder="Buscar por referencia, marca o modelo (ej. RTX 4060, Ryzen 7, DDR5...)">
+      </div>
+      <div class="col-md-4 mb-2">
+        <select id="filtroCategoria" class="form-control">
+          <option value="TODAS">Todas las categorías</option>
+        </select>
+      </div>
+      <div class="col-md-2 mb-2">
+        <a href="Lista%20de%20Productos%20Sufodap.xlsx" class="btn btn-outline-dark btn-block" download>
+          <i class="fa fa-file-excel mr-1"></i> Excel
+        </a>
+      </div>
+    </div>
+
+    <p id="contadorLista" class="text-muted small mb-2"></p>
+
+    <div class="table-responsive shadow-sm rounded">
+      <table class="table table-hover table-striped mb-0">
+        <thead class="thead-dark">
+          <tr>
+            <th>Categoría</th>
+            <th>Producto / Referencia</th>
+            <th class="text-right">Cotización</th>
+          </tr>
+        </thead>
+        <tbody id="tablaProductosBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="social-floating">
+    <a href="https://www.facebook.com/share/1AhkuWNLar/?mibextid=wwXIfr" class="social-icon facebook" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/sufodap_store?evlk=d2Y3cHAyMWpjZm4z" class="social-icon instagram" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+    <a href="https://wa.me/573232661925" class="social-icon whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://www.tiktok.com/@sufodap?_r=1&_t=ZS-9Bq1LuYUz4v" class="social-icon tiktok" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i></a>
+  </div>
+
+  <footer>
+    <div class="footer">
+      <div class="container">
+        <ul class="location_icon">
+          <li><i class="fa fa-map-marker" aria-hidden="true"></i><br>Bogotá - Colombia</li>
+          <li><a class="text-link" href="https://wa.me/573232661925" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><br>WhatsApp: +57 323 2661925</a></li>
+          <li><a class="text-link" href="tel:+573175775902"><i class="fa fa-phone"></i><br>Tel: +57 317 577 5902</a></li>
+          <li><a class="text-link" href="mailto:sufodapstore@gmail.com"><i class="fa fa-envelope"></i><br>sufodapstore@gmail.com</a></li>
+        </ul>
+      </div>
+      <div class="copyright">
+        <div class="container">
+          <p>SUFODAP © <span id="currentYear">2026</span> Todos los derechos reservados</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="js/catalogo-destacado.js"></script>
+  <script>
+    // Catálogo base representativo por categoría del Excel (ampliable en js/productos.js)
+    const LISTA_PRODUCTOS = [
+      { categoria: "Torres / Chasis", nombre: "XPG VALOR AIR MT NEGRA 4*120MM" },
+      { categoria: "Torres / Chasis", nombre: "XPG STARKER AIR BLANCA 4*120MM" },
+      { categoria: "Torres / Chasis", nombre: "CORSAIR 4000X VIDRIO TEMPLADO 3 RGB" },
+      { categoria: "Torres / Chasis", nombre: "COOLER MASTER TD500 MESH VT + 3 ARGB" },
+      { categoria: "Fuentes de Poder", nombre: "XPG PYLON 650W 80 PLUS BRONCE" },
+      { categoria: "Fuentes de Poder", nombre: "XPG REACTOR 750W 80 PLUS GOLD" },
+      { categoria: "Fuentes de Poder", nombre: "EVGA 850W P5 80+ PLATINUM" },
+      { categoria: "Procesadores AMD", nombre: "AMD RYZEN 5 5600G CON DISIPADOR VIDEO RADEON" },
+      { categoria: "Procesadores AMD", nombre: "AMD RYZEN 7 5700X SIN DISIPADOR" },
+      { categoria: "Procesadores AMD", nombre: "AMD RYZEN 7 7800X3D SIN DISIPADOR" },
+      { categoria: "Procesadores Intel", nombre: "INTEL CORE I5 13400F 2.5GHZ LGA 1700" },
+      { categoria: "Procesadores Intel", nombre: "INTEL CORE I7 13700K LGA 1700" },
+      { categoria: "Procesadores Intel", nombre: "INTEL CORE I9 14900KF LGA 1700" },
+      { categoria: "Tarjetas Gráficas NVIDIA", nombre: "ASUS DUAL RTX 3060 8GB GDDR6 V2 WHITE" },
+      { categoria: "Tarjetas Gráficas NVIDIA", nombre: "ASUS DUAL RTX 4060 8GB OC DDR6 WHITE" },
+      { categoria: "Tarjetas Gráficas NVIDIA", nombre: "GIGABYTE RTX 4070 12GB DDR6 GAMING OC" },
+      { categoria: "Tarjetas Gráficas Radeon", nombre: "ASROCK RADEON RX 6600 8GB CHALLENGER D 2X" },
+      { categoria: "Tarjetas Gráficas Radeon", nombre: "ASROCK RX 7700XT 12GB DDR6 CHALLENGER OC" },
+      { categoria: "Boards AM4 / AM5", nombre: "MSI B650M PROJECT ZERO WIFI AM5 DDR5" },
+      { categoria: "Boards AM4 / AM5", nombre: "GIGABYTE B550 AORUS ELITE V2 AM4 DDR4" },
+      { categoria: "Boards Intel", nombre: "GIGABYTE Z690 AORUS ELITE DDR5 LGA 1700" },
+      { categoria: "Boards Intel", nombre: "ASUS TUF B760-PLUS WIFI GAMING DDR5 LGA 1700" },
+      { categoria: "Memoria RAM DDR4 / DDR5", nombre: "PATRIOT 16GB 3200MHZ RGB VIPER STEEL DDR4" },
+      { categoria: "Memoria RAM DDR4 / DDR5", nombre: "KINGSTON 32GB 3200MHZ FURY BEAST DDR4" },
+      { categoria: "Memoria RAM DDR4 / DDR5", nombre: "PATRIOT 32GB (2*16GB) 5600MHZ RGB VIPER VENOM DDR5" },
+      { categoria: "Almacenamiento SSD", nombre: "CRUCIAL BX500 1TB SSD SATA 2.5" },
+      { categoria: "Almacenamiento SSD", nombre: "PATRIOT 1TB VP4300 LITE NVME 7400/6400 PCIe 4.0" },
+      { categoria: "Almacenamiento SSD", nombre: "CRUCIAL 1TB T700 NVME PCIe 5.0 M.2" },
+      { categoria: "Monitores", nombre: "LG 24\" GN65R ULTRAGEAR IPS 144HZ 1MS HDR10" },
+      { categoria: "Monitores", nombre: "SAMSUNG 24\" ODYSSEY G3 GAMING FHD 165HZ 1MS" },
+      { categoria: "Periféricos y Audio", nombre: "LOGITECH MOUSE G502 HERO K/DA 25.600 DPI" },
+      { categoria: "Periféricos y Audio", nombre: "LOGITECH DIADEMA G733 INALÁMBRICA RGB" },
+      { categoria: "Periféricos y Audio", nombre: "TECLADO RAZER HUNTSMAN MINI 60% MECÁNICO" },
+      { categoria: "Portátiles y All In One", nombre: "ACER NITRO 5 AN515 CORE I7 11GN RTX 3050 TI" },
+      { categoria: "Portátiles y All In One", nombre: "ASUS M3500QC RYZEN 7 16GB RAM 512GB SSD RTX 3050" }
+    ];
+
+    const selectCat = document.getElementById('filtroCategoria');
+    const categoriasUnicas = [...new Set(LISTA_PRODUCTOS.map(i => i.categoria))];
+    categoriasUnicas.forEach(cat => {
+      const opt = document.createElement('option');
+      opt.value = cat;
+      opt.textContent = cat;
+      selectCat.appendChild(opt);
+    });
+
+    function renderTabla() {
+      const texto = document.getElementById('buscadorLista').value.trim().toLowerCase();
+      const catSel = selectCat.value;
+      const filtrados = LISTA_PRODUCTOS.filter(item => {
+        const okCat = catSel === 'TODAS' || item.categoria === catSel;
+        const okTxt = item.nombre.toLowerCase().includes(texto) || item.categoria.toLowerCase().includes(texto);
+        return okCat && okTxt;
+      });
+
+      document.getElementById('contadorLista').textContent = `Mostrando ${filtrados.length} referencias disponibles`;
+      const tbody = document.getElementById('tablaProductosBody');
+      tbody.innerHTML = filtrados.map(item => `
+        <tr>
+          <td><span class="badge badge-secondary">${item.categoria}</span></td>
+          <td class="font-weight-medium text-dark">${item.nombre}</td>
+          <td class="text-right">
+            <button class="btn btn-success btn-sm" style="border-radius: 20px;" onclick="cotizarWhatsApp('${item.nombre.replace(/'/g, "\\'")}')">
+              <i class="fab fa-whatsapp mr-1"></i> Cotizar
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('buscadorLista').addEventListener('input', renderTabla);
+    selectCat.addEventListener('change', renderTabla);
+    renderTabla();
+  </script>
+</body>
+</html>
