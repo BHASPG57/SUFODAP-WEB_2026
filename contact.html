@@ -4,18 +4,130 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contáctanos | SUFODAP</title>
-  <meta name="description" content="Comunícate con SUFODAP por WhatsApp, teléfono o correo electrónico. Envíos en Bogotá y toda Colombia.">
-  <link rel="icon" href="images/headicon.ico">
-  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <title>Contáctanos | SUFODAP Colombia</title>
+  <meta name="description" content="Asesoría personalizada, cotización de PC gamer, soporte técnico y envíos a Bogotá y toda Colombia en SUFODAP.">
+  <meta name="author" content="Marcel Santiago Primiciero Espinosa, BHAS_PG57, SUFODAP">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.sufodap.com/contact.html">
+
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="SUFODAP">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contáctanos | SUFODAP">
+  <meta property="og:description" content="Cotiza tu equipo o componente con asesoría directa. Envíos en Bogotá y a nivel nacional.">
+  <meta property="og:url" content="https://www.sufodap.com/contact.html">
+  <meta property="og:image" content="https://www.sufodap.com/images/logo.png">
+
+  <link rel="icon" type="image/png" href="images/logobanner.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="css/sufodap.css">
+  <style>
+    .contact-card {
+      background: #ffffff;
+      border: 1px solid #e9ecef;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+    .contact-card label {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: #343a40;
+      margin-bottom: 6px;
+    }
+    .contact-card .form-control {
+      border-radius: 8px;
+      border: 1px solid #ced4da;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      height: auto;
+    }
+    .contact-card .form-control:focus {
+      border-color: #d90429;
+      box-shadow: 0 0 0 0.18rem rgba(217, 4, 41, 0.15);
+    }
+    .motivo-pill {
+      cursor: pointer;
+      border: 1px solid #dee2e6;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #495057;
+      background: #f8f9fa;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .motivo-pill:hover,
+    .motivo-pill.active {
+      background: #d90429;
+      color: #ffffff;
+      border-color: #d90429;
+    }
+    .info-pill-box {
+      background: #f8f9fa;
+      border-left: 4px solid #d90429;
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .faq-accordion .card {
+      border: 1px solid #e9ecef;
+      border-radius: 10px !important;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .faq-accordion .card-header {
+      background: #ffffff;
+      border-bottom: none;
+      padding: 0;
+    }
+    .faq-accordion .btn-link {
+      color: #212529;
+      font-weight: 600;
+      font-size: 0.93rem;
+      text-decoration: none;
+      padding: 14px 18px;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-accordion .btn-link:hover {
+      color: #d90429;
+    }
+    .about-pillar {
+      background: #ffffff;
+      border: 1px solid #ececec;
+      border-radius: 12px;
+      padding: 24px;
+      height: 100%;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .about-pillar:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
+    }
+    .about-pillar .icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(217, 4, 41, 0.1);
+      color: #d90429;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+  </style>
 </head>
 <body class="main-layout position_head">
   <div class="loader_bg">
-    <div class="loader"><img src="images/carga.gif" alt="Cargando"></div>
+    <div class="loader"><img src="images/carga.gif" alt="Cargando Contáctanos"></div>
   </div>
 
+  <!-- Header -->
   <header>
     <div class="header">
       <div class="container-fluid">
@@ -46,155 +158,293 @@
     </div>
   </header>
 
-  <div class="tienda">
-    <div class="container">
-      <div class="titlepage">
-        <h2>Contacta con nosotros por WhatsApp</h2>
-        <p>Toca el ícono de WhatsApp y te llevará directamente a nuestro chat oficial (+57 323 2661925)</p>
-      </div>
+  <!-- Contenido Principal -->
+  <main class="container py-5">
+    <div class="titlepage text-center mb-5">
+      <h2>Asesoría y Cotizaciones</h2>
+      <p>Cuéntanos qué equipo o componente buscas y te respondemos con disponibilidad y precio actualizado</p>
     </div>
-  </div>
 
-  <div id="menu-medio">
-    <ul id="Menu2" class="menu">
-      <li class="menu-item">
-        <a href="https://wa.me/573232661925" target="_blank" rel="noopener">
-          <img src="images/logowhats.png" alt="WhatsApp SUFODAP">
-        </a>
-      </li>
-    </ul>
-  </div>
+    <div class="row">
+      <!-- Columna Izquierda: Formulario Inteligente -->
+      <div class="col-lg-7 mb-4">
+        <div class="contact-card p-4 p-md-5 h-100">
+          <h3 class="h4 font-weight-bold text-dark mb-1">Envíanos tu solicitud</h3>
+          <p class="text-muted small mb-4">Selecciona el tema de tu consulta para dirigirla más rápido.</p>
 
-  <div class="tienda">
-    <div class="container">
-      <div class="titlepage">
-        <h2>Nuestras Redes Sociales Oficiales</h2>
-        <p>Síguenos y entérate de novedades, ensambles y promociones</p>
-      </div>
-    </div>
-  </div>
+          <!-- Selector rápido de motivo -->
+          <div class="mb-4">
+            <label class="d-block">¿En qué te podemos ayudar?</label>
+            <div class="d-flex flex-wrap" id="motivosGrupo" style="gap: 8px;">
+              <span class="motivo-pill active" data-motivo="Cotizar PC a medida">Cotizar PC a medida</span>
+              <span class="motivo-pill" data-motivo="Disponibilidad de componente">Disponibilidad de componente</span>
+              <span class="motivo-pill" data-motivo="Soporte técnico / Mantenimiento">Soporte técnico</span>
+              <span class="motivo-pill" data-motivo="Envíos y garantías">Envíos y garantías</span>
+            </div>
+          </div>
 
-  <div id="menu-medio">
-    <ul id="Menu2" class="menu">
-      <li class="menu-item">
-        <a href="https://www.instagram.com/sufodap_store?evlk=d2Y3cHAyMWpjZm4z" target="_blank" rel="noopener">
-          <img src="images/instagram-logo-white-on-black.png" alt="Instagram SUFODAP">
-        </a>
-        <a href="https://www.facebook.com/share/1AhkuWNLar/?mibextid=wwXIfr" target="_blank" rel="noopener">
-          <img src="images/logo-facebook-black-white.png" alt="Facebook SUFODAP">
-        </a>
-        <a href="https://www.tiktok.com/@sufodap?_r=1&_t=ZS-9Bq1LuYUz4v" target="_blank" rel="noopener">
-          <img src="images/logo-tiktok.jpg" alt="TikTok SUFODAP">
-        </a>
-      </li>
-    </ul>
-  </div>
+          <form id="formContactoSufodap" onsubmit="enviarConsultaWhatsApp(event)">
+            <input type="hidden" id="formMotivo" value="Cotizar PC a medida">
 
-  <div id="contact" class="contact">
-    <div class="container">
-      <div class="row align-items-stretch">
-        <div class="col-md-6">
-          <form id="request" class="main_form" onsubmit="enviarFormularioWhatsApp(event)">
-            <h3>Envíanos tu Consulta</h3>
-            <input class="contactus" id="formNombre" placeholder="Nombre completo" type="text" required>
-            <input class="contactus" id="formTelefono" placeholder="Número de teléfono" type="tel" required>
-            <input class="contactus" id="formCorreo" placeholder="Correo electrónico" type="email" required>
-            <textarea class="contactusmess" id="formMensaje" placeholder="¿Qué equipo, componente o servicio técnico buscas?" rows="3" required></textarea>
-            <button type="submit" class="send_btn"><i class="fab fa-whatsapp mr-2"></i> Enviar por WhatsApp</button>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="formNombre">Tu nombre</label>
+                <input type="text" class="form-control" id="formNombre" placeholder="Ej. Camilo Rodríguez" required>
+              </div>
+              <div class="form-group col-md-6">
+                <label for="formCiudad">Ciudad / Modalidad de entrega</label>
+                <select class="form-control" id="formCiudad">
+                  <option value="Bogotá (Entrega local)">Bogotá (Entrega local)</option>
+                  <option value="Envío nacional (Otra ciudad)">Envío nacional (Otra ciudad)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="formMensaje">Detalle de tu consulta o presupuesto</label>
+              <textarea class="form-control" id="formMensaje" rows="4" placeholder="Ej. Busco cotizar un PC para edición y gaming con Ryzen 5, 16GB RAM y RTX 4060..." required></textarea>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center pt-2" style="gap: 12px;">
+              <button type="submit" class="btn btn-success font-weight-bold px-4 py-2" style="border-radius: 25px;">
+                <i class="fab fa-whatsapp mr-2"></i> Enviar por WhatsApp
+              </button>
+              <button type="button" onclick="enviarConsultaCorreo()" class="btn btn-outline-dark font-weight-bold px-4 py-2" style="border-radius: 25px;">
+                <i class="fa fa-envelope mr-2"></i> Enviar por Correo
+              </button>
+            </div>
           </form>
         </div>
-        <div class="col-md-6 mb-4">
-          <div class="h-100 rounded overflow-hidden shadow-sm" style="min-height: 400px;">
-            <iframe
-              title="Ubicación Bogotá Colombia"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=-74.2236%2C4.4712%2C-73.9869%2C4.8368&layer=mapnik"
-              style="border:0; width:100%; height:100%; min-height:420px;"
-              loading="lazy">
-            </iframe>
+      </div>
+
+      <!-- Columna Derecha: Horarios, Cobertura y Preguntas Frecuentes -->
+      <div class="col-lg-5 mb-4">
+        <div class="contact-card p-4 h-100 d-flex flex-column justify-content-between">
+          <div>
+            <h3 class="h5 font-weight-bold text-dark mb-3">Operación y Cobertura</h3>
+
+            <div class="info-pill-box mb-3">
+              <div class="font-weight-bold text-dark mb-1">
+                <i class="fa fa-clock text-danger mr-2"></i> Horario de Atención
+              </div>
+              <p class="small text-muted mb-0">Lunes a sábado de <strong>8:00 a.m. a 7:00 p.m.</strong> Atención virtual y telefónica inmediata.</p>
+            </div>
+
+            <div class="info-pill-box mb-4">
+              <div class="font-weight-bold text-dark mb-1">
+                <i class="fa fa-truck text-danger mr-2"></i> Despachos en Bogotá y Colombia
+              </div>
+              <p class="small text-muted mb-0">Operamos desde bodega en Bogotá con entrega rápida en la ciudad y envíos asegurados a nivel nacional.</p>
+            </div>
+
+            <h4 class="h6 font-weight-bold text-uppercase text-muted mb-3">Preguntas Frecuentes</h4>
+
+            <div class="accordion faq-accordion" id="faqSufodap">
+              <div class="card">
+                <div class="card-header" id="faqHead1">
+                  <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#faqBody1" aria-expanded="true">
+                    <span>¿Arman y prueban el PC antes de enviarlo?</span>
+                    <i class="fa fa-chevron-down small text-muted"></i>
+                  </button>
+                </div>
+                <div id="faqBody1" class="collapse show" data-parent="#faqSufodap">
+                  <div class="card-body pt-0 small text-muted">
+                    Sí. Todos los equipos completos se ensamblan, actualizan en BIOS y pasan pruebas de temperatura y rendimiento antes del despacho.
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header" id="faqHead2">
+                  <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#faqBody2" aria-expanded="false">
+                    <span>¿Los componentes tienen garantía?</span>
+                    <i class="fa fa-chevron-down small text-muted"></i>
+                  </button>
+                </div>
+                <div id="faqBody2" class="collapse" data-parent="#faqSufodap">
+                  <div class="card-body pt-0 small text-muted">
+                    Todos los productos son nuevos, sellados y cuentan con respaldo y garantía directa según cada fabricante.
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header" id="faqHead3">
+                  <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#faqBody3" aria-expanded="false">
+                    <span>¿Cómo confirmo disponibilidad y precio?</span>
+                    <i class="fa fa-chevron-down small text-muted"></i>
+                  </button>
+                </div>
+                <div id="faqBody3" class="collapse" data-parent="#faqSufodap">
+                  <div class="card-body pt-0 small text-muted">
+                    Debido a la rotación diaria de inventario y TRM, confirmamos stock y valor exacto al instante por WhatsApp antes de que realices tu pago.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-top text-center">
+            <a href="tienda.html" class="small font-weight-bold text-danger">
+              Explorar catálogo visual <i class="fa fa-arrow-right ml-1"></i>
+            </a>
           </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="clients">
+    <!-- Sección Acerca de Nosotros (Limpia, sin carrusel antiguo) -->
+    <section class="pt-4 mt-3">
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <div class="about-pillar">
+            <div class="icon-circle"><i class="fa fa-microchip"></i></div>
+            <h4 class="h5 font-weight-bold text-dark">Quiénes Somos</h4>
+            <p class="small text-muted mb-0">Especialistas en hardware, ensambles a medida y periféricos gamer en Colombia, con asesoría honesta ajustada a tu presupuesto real.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="about-pillar">
+            <div class="icon-circle"><i class="fa fa-bullseye"></i></div>
+            <h4 class="h5 font-weight-bold text-dark">Misión</h4>
+            <p class="small text-muted mb-0">Conectar la tecnología de alto rendimiento con las necesidades reales de cada cliente mediante un servicio transparente, ágil y confiable.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="about-pillar">
+            <div class="icon-circle"><i class="fa fa-rocket"></i></div>
+            <h4 class="h5 font-weight-bold text-dark">Visión</h4>
+            <p class="small text-muted mb-0">Consolidarnos como la tienda tecnológica de referencia para gamers, creadores de contenido, estudiantes y profesionales en toda Colombia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Principal Rojo (único punto con los teléfonos y enlaces para no repetir) -->
+  <footer class="footer-sufodap">
     <div class="container">
-      <div class="titlepage">
-        <h2>Acerca de nosotros</h2>
-        <p>Somos un equipo apasionado por la tecnología y el hardware de alto rendimiento, comprometidos con ofrecer asesoría honesta, ensambles a medida y soporte técnico confiable.</p>
-      </div>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h4>SUFODAP</h4>
+          <hr>
+          <p class="mb-3">Solo tienda virtual y atención telefónica en Bogotá y toda Colombia. Próximamente tienda física.</p>
+          <p class="mb-2">
+            <strong>Solo WhatsApp:</strong><br>
+            <a href="https://wa.me/573232661925" target="_blank" rel="noopener">
+              <i class="fab fa-whatsapp mr-1"></i> +57 323 2661925
+            </a>
+          </p>
+          <p class="mb-2">
+            <strong>Llamadas y WhatsApp:</strong><br>
+            <a href="tel:+573175775902">
+              <i class="fa fa-phone mr-1"></i> +57 317 577 5902
+            </a>
+          </p>
+          <p class="mb-0">
+            <a href="mailto:sufodapstore@gmail.com">
+              <i class="fa fa-envelope mr-1"></i> sufodapstore@gmail.com
+            </a>
+          </p>
+        </div>
 
-      <div id="myCarousel" class="carousel slide clients_Carousel" data-ride="carousel">
-        <ol class="carousel-indicators">
-          <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
-          <li data-target="#myCarousel" data-slide-to="1"></li>
-          <li data-target="#myCarousel" data-slide-to="2"></li>
-        </ol>
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <div class="clients_box">
-              <figure><img src="images/logoubi.png" alt="Ubicación Bogotá"></figure>
-              <div>
-                <h3>Ubicación y Horarios - Bogotá, Colombia</h3>
-                <p>Atendemos de lunes a sábado de 8:00 a.m. a 7:00 p.m. Operamos desde bodega en Bogotá con envíos rápidos en la ciudad y despachos seguros a nivel nacional.</p>
-              </div>
-            </div>
-          </div>
-          <div class="carousel-item">
-            <div class="clients_box">
-              <figure><img src="images/LGvectorizadoSFnegro.png" alt="Misión SUFODAP"></figure>
-              <div>
-                <h3>Misión</h3>
-                <p>Brindar a cada cliente una experiencia excepcional conectando la innovación tecnológica con sus necesidades reales mediante un servicio personalizado y transparente.</p>
-              </div>
-            </div>
-          </div>
-          <div class="carousel-item">
-            <div class="clients_box">
-              <figure><img src="images/LGvectorizadoSFnegro.png" alt="Visión SUFODAP"></figure>
-              <div>
-                <h3>Visión</h3>
-                <p>Consolidarnos como la tienda tecnológica de referencia para gamers, creadores, estudiantes y profesionales en Colombia.</p>
-              </div>
-            </div>
-          </div>
+        <div class="col-md-4 mb-4">
+          <h4>Productos</h4>
+          <hr>
+          <ul class="list-unstyled">
+            <li><a href="shop.html?q=PROCESADORES">Procesadores (Intel / AMD)</a></li>
+            <li><a href="shop.html?q=BOARD">Placas Base (Mother Boards)</a></li>
+            <li><a href="shop.html?q=SSD">Discos (SSD / HDD)</a></li>
+            <li><a href="shop.html?q=RAM">Memoria RAM</a></li>
+            <li><a href="shop.html?q=GRAFICA">Tarjetas Gráficas</a></li>
+            <li><a href="shop.html?q=TORRES">Chasis / Torres</a></li>
+            <li><a href="shop.html?q=MOUSE">Periféricos</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h4>Navega por la Página</h4>
+          <hr>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="proyectos.html">Proyectos</a></li>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="shop.html">Lista de Productos</a></li>
+            <li><a href="contact.html">Contacto</a></li>
+          </ul>
         </div>
       </div>
-    </div>
-  </div>
 
-  <footer>
-    <div class="footer">
-      <div class="container">
-        <ul class="location_icon">
-          <li><i class="fa fa-map-marker" aria-hidden="true"></i><br>Bogotá - Colombia</li>
-          <li><a class="text-link" href="https://wa.me/573232661925" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><br>WhatsApp: +57 323 2661925</a></li>
-          <li><a class="text-link" href="tel:+573175775902"><i class="fa fa-phone"></i><br>Tel: +57 317 577 5902</a></li>
-          <li><a class="text-link" href="mailto:sufodapstore@gmail.com"><i class="fa fa-envelope"></i><br>sufodapstore@gmail.com</a></li>
-        </ul>
-      </div>
-      <div class="copyright">
-        <div class="container">
-          <p>SUFODAP © <span id="currentYear">2026</span> Todos los derechos reservados</p>
-        </div>
-      </div>
+      <hr style="border-color: rgba(255,255,255,0.3);">
+      <p class="text-center mb-0" style="font-size: 0.9rem;">
+        © <span id="currentYear">2026</span> SUFODAP - Todos los derechos reservados
+      </p>
     </div>
   </footer>
 
-  <script src="js/jquery.min.js"></script>
-  <script src="js/bootstrap.bundle.min.js"></script>
+  <!-- Barra de Créditos -->
+  <div class="footer-credits">
+    <div class="container">
+      <p>
+        © 2026 Created With Visual Studio Code by
+        <a href="https://www.instagram.com/bhas_pg57/" target="_blank" rel="noopener" title="Estudiante de la Facultad de Ingeniería">
+          Santiago Primiciero - BHAS_PG57
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Redes Sociales Flotantes -->
+  <div class="social-floating">
+    <a href="https://www.facebook.com/share/1AhkuWNLar/?mibextid=wwXIfr" class="social-icon facebook" target="_blank" rel="noopener" aria-label="Facebook">
+      <i class="fab fa-facebook-f"></i>
+    </a>
+    <a href="https://www.instagram.com/sufodap_store?evlk=d2Y3cHAyMWpjZm4z" class="social-icon instagram" target="_blank" rel="noopener" aria-label="Instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://wa.me/573232661925" class="social-icon whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="https://www.tiktok.com/@sufodap?_r=1&_t=ZS-9Bq1LuYUz4v" class="social-icon tiktok" target="_blank" rel="noopener" aria-label="TikTok">
+      <i class="fab fa-tiktok"></i>
+    </a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/custom.js"></script>
   <script>
-    function enviarFormularioWhatsApp(e) {
-      e.preventDefault();
+    // Selección de pills de motivo
+    document.querySelectorAll('.motivo-pill').forEach(pill => {
+      pill.addEventListener('click', function () {
+        document.querySelectorAll('.motivo-pill').forEach(p => p.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById('formMotivo').value = this.dataset.motivo;
+      });
+    });
+
+    function construirMensaje() {
+      const motivo = document.getElementById('formMotivo').value;
       const nombre = document.getElementById('formNombre').value.trim();
-      const tel = document.getElementById('formTelefono').value.trim();
-      const correo = document.getElementById('formCorreo').value.trim();
+      const ciudad = document.getElementById('formCiudad').value;
       const msg = document.getElementById('formMensaje').value.trim();
-      const texto = encodeURIComponent(
-        `Hola SUFODAP, soy ${nombre}.\nTeléfono: ${tel}\nCorreo: ${correo}\nConsulta: ${msg}`
-      );
+
+      return `Hola SUFODAP, soy ${nombre || 'un cliente'}.\n• Motivo: ${motivo}\n• Entrega: ${ciudad}\n• Consulta: ${msg}`;
+    }
+
+    function enviarConsultaWhatsApp(e) {
+      e.preventDefault();
+      const texto = encodeURIComponent(construirMensaje());
       window.open(`https://wa.me/573232661925?text=${texto}`, '_blank', 'noopener');
+    }
+
+    function enviarConsultaCorreo() {
+      const form = document.getElementById('formContactoSufodap');
+      if (!form.reportValidity()) return;
+      const motivo = document.getElementById('formMotivo').value;
+      const asunto = encodeURIComponent(`${motivo} - Consulta Web SUFODAP`);
+      const cuerpo = encodeURIComponent(construirMensaje());
+      window.location.href = `mailto:sufodapstore@gmail.com?subject=${asunto}&body=${cuerpo}`;
     }
   </script>
 </body>

@@ -1,5 +1,5 @@
 /*---------------------------------------------------------------------
-  File Name: custom.js (Blindado sin dependencia de jQuery para el loader)
+  File Name: custom.js
 ---------------------------------------------------------------------*/
 
 function cerrarLoader() {
@@ -12,7 +12,6 @@ function cerrarLoader() {
   }
 }
 
-// Se ejecuta apenas carga el HTML y tiene respaldo máximo de 800ms
 document.addEventListener('DOMContentLoaded', function () {
   setTimeout(cerrarLoader, 450);
 
@@ -20,11 +19,19 @@ document.addEventListener('DOMContentLoaded', function () {
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
+
+  // Carrusel automático de marcas
+  if (window.jQuery && $.fn.carousel) {
+    $('#carouselMarcasSufodap').carousel({
+      interval: 2500,
+      ride: 'carousel',
+      pause: 'hover'
+    });
+  }
 });
 
 setTimeout(cerrarLoader, 800);
 
-// Utilidad global para cotizar cualquier producto por WhatsApp
 function cotizarWhatsApp(nombreProducto) {
   const telefono = "573232661925";
   const mensaje = encodeURIComponent(

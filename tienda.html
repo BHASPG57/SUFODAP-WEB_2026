@@ -5,9 +5,21 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tienda | SUFODAP Equipos Gamer y Componentes</title>
-  <meta name="description" content="Catálogo de componentes electrónicos, procesadores, motherboards, almacenamiento y periféricos en SUFODAP.">
-  <link rel="icon" href="images/headicon.ico">
-  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <meta name="description" content="Explora nuestro catálogo visual de procesadores Intel y Ryzen, tarjetas gráficas, boards, almacenamiento SSD, chasis y periféricos gamer en Colombia.">
+  <meta name="author" content="Marcel Santiago Primiciero Espinosa, BHAS_PG57, SUFODAP">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.sufodap.com/tienda.html">
+
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="SUFODAP">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tienda | SUFODAP Equipos Gamer y Componentes">
+  <meta property="og:description" content="Catálogo visual de hardware, procesadores, motherboards y periféricos con envío a toda Colombia.">
+  <meta property="og:url" content="https://www.sufodap.com/tienda.html">
+  <meta property="og:image" content="https://www.sufodap.com/images/logo.png">
+
+  <link rel="icon" type="image/png" href="images/logobanner.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="css/sufodap.css">
 </head>
@@ -16,6 +28,7 @@
     <div class="loader"><img src="images/carga.gif" alt="Cargando Tienda"></div>
   </div>
 
+  <!-- Header -->
   <header>
     <div class="header">
       <div class="container-fluid">
@@ -31,17 +44,13 @@
                 <span class="navbar-toggler-icon"></span>
               </button>
               <div class="collapse navbar-collapse" id="navbarsSufodap">
-                <ul class="navbar-nav mr-auto">
+                <ul class="navbar-nav ml-auto">
                   <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
                   <li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
                   <li class="nav-item login_btn"><a class="nav-link" href="tienda.html">Tienda</a></li>
                   <li class="nav-item"><a class="nav-link" href="shop.html">Lista de Productos</a></li>
                   <li class="nav-item"><a class="nav-link" href="contact.html">Contáctanos</a></li>
                 </ul>
-                <form class="form-inline my-2 my-lg-0" onsubmit="filtrarTienda(); return false;">
-                  <input class="form-control mr-2" type="search" id="searchInput" placeholder="Buscar producto..." aria-label="Buscar" style="border-radius: 20px;">
-                  <button class="btn btn-danger" type="submit" style="border-radius: 20px;">Buscar</button>
-                </form>
               </div>
             </nav>
           </div>
@@ -50,191 +59,564 @@
     </div>
   </header>
 
+  <!-- Contenido Principal Tienda -->
   <main class="container py-5">
     <div class="row">
-      <!-- Barra lateral de categorías -->
+
+      <!-- Barra Lateral de Categorías -->
       <aside class="col-lg-3 mb-4">
-        <h2 class="h4 pb-3 font-weight-bold">Categorías</h2>
-        <ul class="list-unstyled">
-          <li class="pb-2">
-            <a class="d-flex justify-content-between h5 text-decoration-none filter-cat" href="#" data-cat="TODOS">
-              Todos los destacados <i class="fa fa-th-large mt-1"></i>
+        <h2 class="h3 pb-3 font-weight-bold text-dark">Categorías</h2>
+
+        <ul class="list-unstyled sidebar-categorias">
+          <!-- Ver todos -->
+          <li class="pb-3">
+            <a class="d-flex justify-content-between align-items-center font-weight-bold text-danger filter-cat" href="#" data-cat="TODOS">
+              <span>Ver todos los productos</span>
+              <i class="fa fa-th-large"></i>
             </a>
           </li>
+
+          <!-- 1. Procesador -->
           <li class="pb-2">
-            <a class="d-flex justify-content-between h5 text-decoration-none" href="#collapseProcesador" data-toggle="collapse" role="button" aria-expanded="false">
-              Procesadores <i class="fa fa-chevron-circle-down mt-1"></i>
+            <a class="d-flex justify-content-between align-items-center cat-toggle" href="#collapseProcesador" data-toggle="collapse" role="button" aria-expanded="false">
+              <span>Procesador</span>
+              <i class="fa fa-chevron-circle-down"></i>
             </a>
             <ul id="collapseProcesador" class="collapse list-unstyled pl-3 custom-collapse">
               <li><a href="#" class="filter-cat" data-cat="Procesadores" data-brand="INTEL">INTEL</a></li>
-              <li><a href="#" class="filter-cat" data-cat="Procesadores" data-brand="RYZEN">AMD RYZEN</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Procesadores" data-brand="RYZEN">RYZEN</a></li>
             </ul>
           </li>
+
+          <!-- 2. Tarjetas Gráficas -->
           <li class="pb-2">
-            <a class="d-flex justify-content-between h5 text-decoration-none" href="#collapseMB" data-toggle="collapse" role="button" aria-expanded="false">
-              Mother Boards <i class="fa fa-chevron-circle-down mt-1"></i>
+            <a class="d-flex justify-content-between align-items-center cat-toggle" href="#collapseTG" data-toggle="collapse" role="button" aria-expanded="false">
+              <span>Tarjetas Gráficas</span>
+              <i class="fa fa-chevron-circle-down"></i>
+            </a>
+            <ul id="collapseTG" class="collapse list-unstyled pl-3 custom-collapse">
+              <li>
+                <a class="d-flex justify-content-between align-items-center subcat-toggle" href="#submenuNvidia" data-toggle="collapse" role="button" aria-expanded="false">
+                  <span>Nvidia</span> <i class="fa fa-chevron-down"></i>
+                </a>
+                <ul id="submenuNvidia" class="collapse list-unstyled pl-3">
+                  <li><a href="#" class="filter-cat" data-cat="Tarjetas Gráficas" data-sub="Nvidia" data-brand="ASUS">ASUS</a></li>
+                  <li><a href="#" class="filter-cat" data-cat="Tarjetas Gráficas" data-sub="Nvidia" data-brand="MSI">MSI</a></li>
+                  <li><a href="#" class="filter-cat" data-cat="Tarjetas Gráficas" data-sub="Nvidia" data-brand="GIGABYTE">GIGABYTE</a></li>
+                </ul>
+              </li>
+              <li>
+                <a class="d-flex justify-content-between align-items-center subcat-toggle" href="#submenuRadeon" data-toggle="collapse" role="button" aria-expanded="false">
+                  <span>Radeon</span> <i class="fa fa-chevron-down"></i>
+                </a>
+                <ul id="submenuRadeon" class="collapse list-unstyled pl-3">
+                  <li><a href="#" class="filter-cat" data-cat="Tarjetas Gráficas" data-sub="Radeon" data-brand="XFX">XFX</a></li>
+                  <li><a href="#" class="filter-cat" data-cat="Tarjetas Gráficas" data-sub="Radeon" data-brand="SAPPHIRE">SAPPHIRE</a></li>
+                  <li><a href="#" class="filter-cat" data-cat="Tarjetas Gráficas" data-sub="Radeon" data-brand="POWER COLOR">POWER COLOR</a></li>
+                </ul>
+              </li>
+              <li>
+                <a class="d-flex justify-content-between align-items-center subcat-toggle" href="#submenuIntelArc" data-toggle="collapse" role="button" aria-expanded="false">
+                  <span>Intel ARC</span> <i class="fa fa-chevron-down"></i>
+                </a>
+                <ul id="submenuIntelArc" class="collapse list-unstyled pl-3">
+                  <li><a href="#" class="filter-cat" data-cat="Tarjetas Gráficas" data-sub="Intel ARC" data-brand="ASROCK">ASRock</a></li>
+                  <li><a href="#" class="filter-cat" data-cat="Tarjetas Gráficas" data-sub="Intel ARC" data-brand="GUNNIR">GUNNIR</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+
+          <!-- 3. Memorias RAM -->
+          <li class="pb-2">
+            <a class="d-flex justify-content-between align-items-center cat-toggle" href="#collapseRAM" data-toggle="collapse" role="button" aria-expanded="false">
+              <span>Memorias RAM</span>
+              <i class="fa fa-chevron-circle-down"></i>
+            </a>
+            <ul id="collapseRAM" class="collapse list-unstyled pl-3 custom-collapse">
+              <li><a href="#" class="filter-cat" data-cat="Memorias RAM" data-brand="GSKILL">GSKILL TRIDENT-Z</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Memorias RAM" data-brand="CORSAIR">CORSAIR</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Memorias RAM" data-brand="PATRIOT">PATRIOT</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Memorias RAM" data-brand="KINGSTON">KINGSTON</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Memorias RAM" data-brand="SAMSUNG">SAMSUNG</a></li>
+            </ul>
+          </li>
+
+          <!-- 4. Mother Boards -->
+          <li class="pb-2">
+            <a class="d-flex justify-content-between align-items-center cat-toggle" href="#collapseMB" data-toggle="collapse" role="button" aria-expanded="false">
+              <span>Mother Boards</span>
+              <i class="fa fa-chevron-circle-down"></i>
             </a>
             <ul id="collapseMB" class="collapse list-unstyled pl-3 custom-collapse">
               <li><a href="#" class="filter-cat" data-cat="Mother Boards" data-brand="GIGABYTE">GIGABYTE / AORUS</a></li>
-              <li><a href="#" class="filter-cat" data-cat="Mother Boards" data-brand="MSI">MSI</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Mother Boards" data-brand="ASUS">ASUS</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Mother Boards" data-brand="ASROCK">ASROCK</a></li>
             </ul>
           </li>
+
+          <!-- 5. Fuentes de Poder -->
           <li class="pb-2">
-            <a class="d-flex justify-content-between h5 text-decoration-none" href="#collapseALI" data-toggle="collapse" role="button" aria-expanded="false">
-              Almacenamiento <i class="fa fa-chevron-circle-down mt-1"></i>
+            <a class="d-flex justify-content-between align-items-center cat-toggle" href="#collapseFP" data-toggle="collapse" role="button" aria-expanded="false">
+              <span>Fuentes de Poder</span>
+              <i class="fa fa-chevron-circle-down"></i>
+            </a>
+            <ul id="collapseFP" class="collapse list-unstyled pl-3 custom-collapse">
+              <li><a href="#" class="filter-cat" data-cat="Fuentes de Poder" data-brand="COUGAR">COUGAR</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Fuentes de Poder" data-brand="AZZA">AZZA</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Fuentes de Poder" data-brand="CORSAIR">CORSAIR</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Fuentes de Poder" data-brand="XPG">XPG</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Fuentes de Poder" data-brand="THERMALTAKE">THERMALTAKE</a></li>
+            </ul>
+          </li>
+
+          <!-- 6. Almacenamiento Interno -->
+          <li class="pb-2">
+            <a class="d-flex justify-content-between align-items-center cat-toggle" href="#collapseALI" data-toggle="collapse" role="button" aria-expanded="false">
+              <span>Almacenamiento Interno</span>
+              <i class="fa fa-chevron-circle-down"></i>
             </a>
             <ul id="collapseALI" class="collapse list-unstyled pl-3 custom-collapse">
-              <li><a href="#" class="filter-cat" data-cat="Almacenamiento Interno" data-brand="CRUCIAL">SSD CRUCIAL</a></li>
-              <li><a href="shop.html">Ver todos los SSD / HDD en Lista</a></li>
+              <li>
+                <a class="d-flex justify-content-between align-items-center subcat-toggle" href="#submenuHDD" data-toggle="collapse" role="button" aria-expanded="false">
+                  <span>HDD</span> <i class="fa fa-chevron-down"></i>
+                </a>
+                <ul id="submenuHDD" class="collapse list-unstyled pl-3">
+                  <li><a href="#" class="filter-cat" data-cat="Almacenamiento Interno" data-sub="HDD" data-brand="SEAGATE">SEAGATE</a></li>
+                  <li><a href="#" class="filter-cat" data-cat="Almacenamiento Interno" data-sub="HDD" data-brand="WESTERN DIGITAL">WESTERN DIGITAL</a></li>
+                  <li><a href="#" class="filter-cat" data-cat="Almacenamiento Interno" data-sub="HDD" data-brand="TOSHIBA">TOSHIBA</a></li>
+                </ul>
+              </li>
+              <li>
+                <a class="d-flex justify-content-between align-items-center subcat-toggle" href="#submenuSSD25" data-toggle="collapse" role="button" aria-expanded="false">
+                  <span>SSD 2.5</span> <i class="fa fa-chevron-down"></i>
+                </a>
+                <ul id="submenuSSD25" class="collapse list-unstyled pl-3">
+                  <li><a href="#" class="filter-cat" data-cat="Almacenamiento Interno" data-sub="SSD 2.5" data-brand="PATRIOT">PATRIOT</a></li>
+                  <li><a href="#" class="filter-cat" data-cat="Almacenamiento Interno" data-sub="SSD 2.5" data-brand="CRUCIAL">CRUCIAL</a></li>
+                  <li><a href="#" class="filter-cat" data-cat="Almacenamiento Interno" data-sub="SSD 2.5" data-brand="SAMSUNG">SAMSUNG</a></li>
+                  <li><a href="#" class="filter-cat" data-cat="Almacenamiento Interno" data-sub="SSD 2.5" data-brand="KINGSTON">KINGSTON</a></li>
+                </ul>
+              </li>
+              <li>
+                <a class="d-flex justify-content-between align-items-center subcat-toggle" href="#submenuSSDM2" data-toggle="collapse" role="button" aria-expanded="false">
+                  <span>SSD M.2</span> <i class="fa fa-chevron-down"></i>
+                </a>
+                <ul id="submenuSSDM2" class="collapse list-unstyled pl-3">
+                  <li><a href="#" class="filter-cat" data-cat="Almacenamiento Interno" data-sub="SSD M.2" data-brand="PATRIOT">PATRIOT</a></li>
+                  <li><a href="#" class="filter-cat" data-cat="Almacenamiento Interno" data-sub="SSD M.2" data-brand="CRUCIAL">CRUCIAL</a></li>
+                  <li><a href="#" class="filter-cat" data-cat="Almacenamiento Interno" data-sub="SSD M.2" data-brand="SAMSUNG">SAMSUNG</a></li>
+                  <li><a href="#" class="filter-cat" data-cat="Almacenamiento Interno" data-sub="SSD M.2" data-brand="KINGSTON">KINGSTON</a></li>
+                </ul>
+              </li>
             </ul>
           </li>
+
+          <!-- 7. Chasis (directo por marca, sin submenús de tamaño) -->
           <li class="pb-2">
-            <a class="d-flex justify-content-between h5 text-decoration-none" href="#collapsePER" data-toggle="collapse" role="button" aria-expanded="false">
-              Periféricos y Equipos <i class="fa fa-chevron-circle-down mt-1"></i>
+            <a class="d-flex justify-content-between align-items-center cat-toggle" href="#collapseCHASI" data-toggle="collapse" role="button" aria-expanded="false">
+              <span>Chasis</span>
+              <i class="fa fa-chevron-circle-down"></i>
             </a>
-            <ul id="collapsePER" class="collapse list-unstyled pl-3 custom-collapse">
-              <li><a href="#" class="filter-cat" data-cat="Periféricos" data-brand="LOGITECH">LOGITECH</a></li>
-              <li><a href="#" class="filter-cat" data-cat="PC de Escritorio">EQUIPOS ARMADOS</a></li>
+            <ul id="collapseCHASI" class="collapse list-unstyled pl-3 custom-collapse">
+              <li><a href="#" class="filter-cat" data-cat="Chasis" data-brand="COOLER MASTER">COOLER MASTER</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Chasis" data-brand="XPG">XPG</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Chasis" data-brand="GIGABYTE">GIGABYTE</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Chasis" data-brand="WATTANA">WATTANA</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Chasis" data-brand="THERMALTAKE">THERMALTAKE</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Chasis" data-brand="POWER GROUP">POWER GROUP</a></li>
             </ul>
           </li>
+
+          <!-- 8. Refrigeración -->
+          <li class="pb-2">
+            <a class="d-flex justify-content-between align-items-center cat-toggle" href="#collapseREG" data-toggle="collapse" role="button" aria-expanded="false">
+              <span>Refrigeración</span>
+              <i class="fa fa-chevron-circle-down"></i>
+            </a>
+            <ul id="collapseREG" class="collapse list-unstyled pl-3 custom-collapse">
+              <li>
+                <a class="d-flex justify-content-between align-items-center subcat-toggle" href="#submenuAIRE" data-toggle="collapse" role="button" aria-expanded="false">
+                  <span>Aire</span> <i class="fa fa-chevron-down"></i>
+                </a>
+                <ul id="submenuAIRE" class="collapse list-unstyled pl-3">
+                  <li><a href="#" class="filter-cat" data-cat="Refrigeración" data-sub="Aire" data-brand="COOLER MASTER">COOLER MASTER</a></li>
+                  <li><a href="#" class="filter-cat" data-cat="Refrigeración" data-sub="Aire" data-brand="COUGAR">COUGAR</a></li>
+                </ul>
+              </li>
+              <li>
+                <a class="d-flex justify-content-between align-items-center subcat-toggle" href="#submenuLIQ" data-toggle="collapse" role="button" aria-expanded="false">
+                  <span>Líquida</span> <i class="fa fa-chevron-down"></i>
+                </a>
+                <ul id="submenuLIQ" class="collapse list-unstyled pl-3">
+                  <li><a href="#" class="filter-cat" data-cat="Refrigeración" data-sub="Líquida" data-brand="COOLER MASTER">COOLER MASTER</a></li>
+                  <li><a href="#" class="filter-cat" data-cat="Refrigeración" data-sub="Líquida" data-brand="COUGAR">COUGAR</a></li>
+                  <li><a href="#" class="filter-cat" data-cat="Refrigeración" data-sub="Líquida" data-brand="GIGABYTE">GIGABYTE</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Separador 1 -->
+          <li class="my-2"><hr class="sidebar-divider"></li>
+
+          <!-- 9. Monitores -->
+          <li class="pb-2">
+            <a class="d-flex justify-content-between align-items-center cat-toggle" href="#collapseMT" data-toggle="collapse" role="button" aria-expanded="false">
+              <span>Monitores</span>
+              <i class="fa fa-chevron-circle-down"></i>
+            </a>
+            <ul id="collapseMT" class="collapse list-unstyled pl-3 custom-collapse">
+              <li><a href="#" class="filter-cat" data-cat="Monitores" data-brand="LG">LG</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Monitores" data-brand="SAMSUNG">SAMSUNG</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Monitores" data-brand="GIGABYTE">GIGABYTE</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Monitores" data-brand="ASUS">ASUS</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Monitores" data-brand="AOC">AOC</a></li>
+            </ul>
+          </li>
+
+          <!-- 10. Teclado -->
+          <li class="pb-2">
+            <a class="d-flex justify-content-between align-items-center cat-toggle" href="#collapseTE" data-toggle="collapse" role="button" aria-expanded="false">
+              <span>Teclado</span>
+              <i class="fa fa-chevron-circle-down"></i>
+            </a>
+            <ul id="collapseTE" class="collapse list-unstyled pl-3 custom-collapse">
+              <li><a href="#" class="filter-cat" data-cat="Teclado" data-brand="LOGITECH">LOGITECH</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Teclado" data-brand="XPG">XPG</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Teclado" data-brand="RAZER">RAZER</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Teclado" data-brand="REDRAGON">REDRAGON</a></li>
+            </ul>
+          </li>
+
+          <!-- 11. Mouse -->
+          <li class="pb-2">
+            <a class="d-flex justify-content-between align-items-center cat-toggle" href="#collapseMO" data-toggle="collapse" role="button" aria-expanded="false">
+              <span>Mouse</span>
+              <i class="fa fa-chevron-circle-down"></i>
+            </a>
+            <ul id="collapseMO" class="collapse list-unstyled pl-3 custom-collapse">
+              <li><a href="#" class="filter-cat" data-cat="Mouse" data-brand="LOGITECH">LOGITECH</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Mouse" data-brand="RAZER">RAZER</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Mouse" data-brand="REDRAGON">REDRAGON</a></li>
+            </ul>
+          </li>
+
+          <!-- 12. Almacenamiento Externo -->
+          <li class="pb-2">
+            <a class="d-flex justify-content-between align-items-center cat-toggle" href="#collapseALE" data-toggle="collapse" role="button" aria-expanded="false">
+              <span>Almacenamiento Externo</span>
+              <i class="fa fa-chevron-circle-down"></i>
+            </a>
+            <ul id="collapseALE" class="collapse list-unstyled pl-3 custom-collapse">
+              <li>
+                <a class="d-flex justify-content-between align-items-center subcat-toggle" href="#submenuHDDE" data-toggle="collapse" role="button" aria-expanded="false">
+                  <span>Disco Duro Externo</span> <i class="fa fa-chevron-down"></i>
+                </a>
+                <ul id="submenuHDDE" class="collapse list-unstyled pl-3">
+                  <li><a href="#" class="filter-cat" data-cat="Almacenamiento Externo" data-sub="Disco Duro Externo" data-brand="TOSHIBA">TOSHIBA</a></li>
+                </ul>
+              </li>
+              <li>
+                <a class="d-flex justify-content-between align-items-center subcat-toggle" href="#submenuSSDE" data-toggle="collapse" role="button" aria-expanded="false">
+                  <span>Disco Externo SSD</span> <i class="fa fa-chevron-down"></i>
+                </a>
+                <ul id="submenuSSDE" class="collapse list-unstyled pl-3">
+                  <li><a href="#" class="filter-cat" data-cat="Almacenamiento Externo" data-sub="Disco Externo SSD" data-brand="ADATA">ADATA</a></li>
+                </ul>
+              </li>
+              <li>
+                <a class="d-flex justify-content-between align-items-center subcat-toggle" href="#submenuUSB" data-toggle="collapse" role="button" aria-expanded="false">
+                  <span>USB</span> <i class="fa fa-chevron-down"></i>
+                </a>
+                <ul id="submenuUSB" class="collapse list-unstyled pl-3">
+                  <li><a href="#" class="filter-cat" data-cat="Almacenamiento Externo" data-sub="USB" data-brand="KINGSTON">KINGSTON</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Separador 2 -->
+          <li class="my-2"><hr class="sidebar-divider"></li>
+
+          <!-- 13. Portátiles -->
+          <li class="pb-2">
+            <a class="d-flex justify-content-between align-items-center cat-toggle" href="#collapsePO" data-toggle="collapse" role="button" aria-expanded="false">
+              <span>Portátiles</span>
+              <i class="fa fa-chevron-circle-down"></i>
+            </a>
+            <ul id="collapsePO" class="collapse list-unstyled pl-3 custom-collapse">
+              <li><a href="#" class="filter-cat" data-cat="Portátiles" data-brand="LENOVO">LENOVO</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Portátiles" data-brand="ASUS">ASUS</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Portátiles" data-brand="MSI">MSI</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Portátiles" data-brand="GIGABYTE">GIGABYTE</a></li>
+              <li><a href="#" class="filter-cat" data-cat="Portátiles" data-brand="HP">HP</a></li>
+            </ul>
+          </li>
+
+          <!-- 14. All In One -->
+          <li class="pb-2">
+            <a class="d-flex justify-content-between align-items-center cat-toggle" href="#collapseAIO" data-toggle="collapse" role="button" aria-expanded="false">
+              <span>All In One</span>
+              <i class="fa fa-chevron-circle-down"></i>
+            </a>
+            <ul id="collapseAIO" class="collapse list-unstyled pl-3 custom-collapse">
+              <li><a href="#" class="filter-cat" data-cat="All In One" data-brand="LENOVO">LENOVO</a></li>
+              <li><a href="#" class="filter-cat" data-cat="All In One" data-brand="ASUS">ASUS</a></li>
+              <li><a href="#" class="filter-cat" data-cat="All In One" data-brand="HP">HP</a></li>
+            </ul>
+          </li>
+
+          <!-- Botón Ver Lista Completa al final -->
           <li class="pt-3">
-            <a href="shop.html" class="btn btn-danger btn-block" style="border-radius: 25px;">
+            <a href="shop.html" class="btn btn-danger btn-block font-weight-bold py-2" style="border-radius: 25px;">
               <i class="fa fa-list mr-1"></i> Ver Lista Completa (+880 ítems)
             </a>
           </li>
         </ul>
       </aside>
 
-      <!-- Grilla de productos -->
+      <!-- Grilla de Productos Destacados -->
       <div class="col-lg-9">
-        <div class="titlepage text-center mb-4">
+        <div class="titlepage text-center mb-3">
           <h2>Tienda Destacada</h2>
-          <p>Haz clic en cualquier producto para ver su ficha completa o cotizar al instante por WhatsApp</p>
+          <p>Explora por categoría y marca a la izquierda o cotiza cualquier referencia directo por WhatsApp</p>
         </div>
 
-        <div id="resultados" class="text-center text-muted mb-3"></div>
+        <!-- Barra rápida de búsqueda -->
+        <div class="row justify-content-center mb-4">
+          <div class="col-md-8">
+            <div class="input-group">
+              <input type="search" id="searchInput" class="form-control" placeholder="Buscar producto, marca o categoría (ej. Ryzen, RTX 4060, Redragon, HP...)" style="border-radius: 25px 0 0 25px;">
+              <div class="input-group-append">
+                <button class="btn btn-danger px-4" type="button" onclick="filtrarTienda()" style="border-radius: 0 25px 25px 0;">
+                  <i class="fa fa-search"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="resultados" class="text-center text-muted mb-3 font-weight-medium"></div>
         <div class="row" id="gridProductos"></div>
       </div>
+
     </div>
   </main>
 
-  <!-- Carrusel de Marcas -->
-  <section class="bg-light py-5">
-    <div class="container my-3">
-      <div class="row text-center py-2">
-        <div class="col-lg-8 m-auto">
-          <h2 class="h2 font-weight-bold">MARCAS ALIADAS</h2>
-          <p>Trabajamos con fabricantes líderes en hardware y periféricos</p>
+  <!-- Sección de Marcas -->
+  <section class="marcas-section">
+    <div class="container">
+      <div class="text-center">
+        <h2>MARCAS</h2>
+        <p>Contamos con una gran variedad de marcas como:</p>
+      </div>
+
+      <div class="row align-items-center justify-content-center">
+        <div class="col-1 text-center">
+          <a class="marcas-control" href="#carouselMarcasSufodap" role="button" data-slide="prev" aria-label="Marcas anteriores">
+            <i class="fas fa-chevron-left"></i>
+          </a>
         </div>
-        <div class="col-lg-10 m-auto">
-          <div class="row align-items-center justify-content-center">
-            <div class="col-1">
-              <a class="h3 text-dark" href="#carouselMarcas" role="button" data-slide="prev"><i class="fas fa-chevron-left"></i></a>
-            </div>
-            <div class="col-10">
-              <div class="carousel slide" id="carouselMarcas" data-ride="carousel">
-                <div class="carousel-inner">
-                  <div class="carousel-item active">
-                    <div class="row align-items-center">
-                      <div class="col-3 p-3"><img class="img-fluid" src="img/nvidia.png" alt="Nvidia"></div>
-                      <div class="col-3 p-3"><img class="img-fluid" src="img/Ryzen-RYZEN-Logo.wine.png" alt="AMD Ryzen"></div>
-                      <div class="col-3 p-3"><img class="img-fluid" src="img/png-clipart-intel-core-i3-logo.png" alt="Intel"></div>
-                      <div class="col-3 p-3"><img class="img-fluid" src="img/aorus-logo-1-1439x1536.png" alt="AORUS"></div>
-                    </div>
-                  </div>
-                  <div class="carousel-item">
-                    <div class="row align-items-center">
-                      <div class="col-3 p-3"><img class="img-fluid" src="img/msi-225x225.png" alt="MSI"></div>
-                      <div class="col-3 p-3"><img class="img-fluid" src="img/Asus-225x225.png" alt="ASUS"></div>
-                      <div class="col-3 p-3"><img class="img-fluid" src="img/CoolerMaster-225x225.png" alt="Cooler Master"></div>
-                      <div class="col-3 p-3"><img class="img-fluid" src="img/Gigabyte1-1-225x225.png" alt="Gigabyte"></div>
-                    </div>
-                  </div>
-                  <div class="carousel-item">
-                    <div class="row align-items-center">
-                      <div class="col-3 p-3"><img class="img-fluid" src="img/cougar5-225x225.png" alt="Cougar"></div>
-                      <div class="col-3 p-3"><img class="img-fluid" src="img/Logitech-225x225.png" alt="Logitech"></div>
-                      <div class="col-3 p-3"><img class="img-fluid" src="img/hyperX-225x225.png" alt="HyperX"></div>
-                      <div class="col-3 p-3"><img class="img-fluid" src="img/MarcaXPG-225x225.png" alt="XPG"></div>
-                    </div>
-                  </div>
-                  <div class="carousel-item">
-                    <div class="row align-items-center">
-                      <div class="col-3 p-3"><img class="img-fluid" src="img/Thermaltake-225x225.png" alt="Thermaltake"></div>
-                      <div class="col-3 p-3"><img class="img-fluid" src="img/viper.patriot.logo.png" alt="Patriot Viper"></div>
-                      <div class="col-3 p-3"><img class="img-fluid" src="img/corsairnuevo-1-225x225.png" alt="Corsair"></div>
-                      <div class="col-3 p-3"><img class="img-fluid" src="img/logitech.g4-225x225.png" alt="Logitech G"></div>
-                    </div>
-                  </div>
+
+        <div class="col-10">
+          <div class="carousel slide" id="carouselMarcasSufodap" data-ride="carousel" data-interval="2500">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <div class="row align-items-center text-center">
+                  <div class="col-3 p-3"><img class="brand-img" src="img/nvidia.png" alt="Nvidia"></div>
+                  <div class="col-3 p-3"><img class="brand-img" src="img/Ryzen-RYZEN-Logo.wine.png" alt="AMD Ryzen"></div>
+                  <div class="col-3 p-3"><img class="brand-img" src="img/png-clipart-intel-core-i3-logo.png" alt="Intel"></div>
+                  <div class="col-3 p-3"><img class="brand-img" src="img/aorus-logo-1-1439x1536.png" alt="AORUS"></div>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <div class="row align-items-center text-center">
+                  <div class="col-3 p-3"><img class="brand-img" src="img/msi-225x225.png" alt="MSI"></div>
+                  <div class="col-3 p-3"><img class="brand-img" src="img/Asus-225x225.png" alt="ASUS"></div>
+                  <div class="col-3 p-3"><img class="brand-img" src="img/CoolerMaster-225x225.png" alt="Cooler Master"></div>
+                  <div class="col-3 p-3"><img class="brand-img" src="img/Gigabyte1-1-225x225.png" alt="Gigabyte"></div>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <div class="row align-items-center text-center">
+                  <div class="col-3 p-3"><img class="brand-img" src="img/cougar5-225x225.png" alt="Cougar"></div>
+                  <div class="col-3 p-3"><img class="brand-img" src="img/Logitech-225x225.png" alt="Logitech"></div>
+                  <div class="col-3 p-3"><img class="brand-img" src="img/hyperX-225x225.png" alt="HyperX"></div>
+                  <div class="col-3 p-3"><img class="brand-img" src="img/MarcaXPG-225x225.png" alt="XPG"></div>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <div class="row align-items-center text-center">
+                  <div class="col-3 p-3"><img class="brand-img" src="img/Thermaltake-225x225.png" alt="Thermaltake"></div>
+                  <div class="col-3 p-3"><img class="brand-img" src="img/viper.patriot.logo.png" alt="Patriot Viper"></div>
+                  <div class="col-3 p-3"><img class="brand-img" src="img/corsairnuevo-1-225x225.png" alt="Corsair"></div>
+                  <div class="col-3 p-3"><img class="brand-img" src="img/logitech.g4-225x225.png" alt="Logitech G"></div>
                 </div>
               </div>
             </div>
-            <div class="col-1">
-              <a class="h3 text-dark" href="#carouselMarcas" role="button" data-slide="next"><i class="fas fa-chevron-right"></i></a>
-            </div>
           </div>
+        </div>
+
+        <div class="col-1 text-center">
+          <a class="marcas-control" href="#carouselMarcasSufodap" role="button" data-slide="next" aria-label="Siguientes marcas">
+            <i class="fas fa-chevron-right"></i>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="social-floating">
-    <a href="https://www.facebook.com/share/1AhkuWNLar/?mibextid=wwXIfr" class="social-icon facebook" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
-    <a href="https://www.instagram.com/sufodap_store?evlk=d2Y3cHAyMWpjZm4z" class="social-icon instagram" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
-    <a href="https://wa.me/573232661925" class="social-icon whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
-    <a href="https://www.tiktok.com/@sufodap?_r=1&_t=ZS-9Bq1LuYUz4v" class="social-icon tiktok" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i></a>
-  </div>
+  <!-- Footer Principal Rojo -->
+  <footer class="footer-sufodap">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h4>SUFODAP</h4>
+          <hr>
+          <p class="mb-3">Solo tienda virtual y atención telefónica en Bogotá y toda Colombia. Próximamente tienda física.</p>
+          <p class="mb-2">
+            <strong>Solo WhatsApp:</strong><br>
+            <a href="https://wa.me/573232661925" target="_blank" rel="noopener">
+              <i class="fab fa-whatsapp mr-1"></i> +57 323 2661925
+            </a>
+          </p>
+          <p class="mb-2">
+            <strong>Llamadas y WhatsApp:</strong><br>
+            <a href="tel:+573175775902">
+              <i class="fa fa-phone mr-1"></i> +57 317 577 5902
+            </a>
+          </p>
+          <p class="mb-0">
+            <a href="mailto:sufodapstore@gmail.com">
+              <i class="fa fa-envelope mr-1"></i> sufodapstore@gmail.com
+            </a>
+          </p>
+        </div>
 
-  <footer>
-    <div class="footer">
-      <div class="container">
-        <ul class="location_icon">
-          <li><i class="fa fa-map-marker" aria-hidden="true"></i><br>Bogotá - Colombia</li>
-          <li><a class="text-link" href="https://wa.me/573232661925" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><br>WhatsApp: +57 323 2661925</a></li>
-          <li><a class="text-link" href="tel:+573175775902"><i class="fa fa-phone"></i><br>Tel: +57 317 577 5902</a></li>
-          <li><a class="text-link" href="mailto:sufodapstore@gmail.com"><i class="fa fa-envelope"></i><br>sufodapstore@gmail.com</a></li>
-        </ul>
-      </div>
-      <div class="copyright">
-        <div class="container">
-          <p>SUFODAP © <span id="currentYear">2026</span> Todos los derechos reservados | <a href="https://www.instagram.com/bhas_pg57/" target="_blank" rel="noopener">Santiago Primiciero - BHAS_PG57</a></p>
+        <div class="col-md-4 mb-4">
+          <h4>Productos</h4>
+          <hr>
+          <ul class="list-unstyled">
+            <li><a href="shop.html?cat=Procesadores">Procesadores (Intel / AMD)</a></li>
+            <li><a href="shop.html?cat=Boards">Placas Base (Mother Boards)</a></li>
+            <li><a href="shop.html?cat=Almacenamiento">Discos (SSD / HDD)</a></li>
+            <li><a href="shop.html?cat=RAM">Memoria RAM</a></li>
+            <li><a href="shop.html?cat=Graficas">Tarjetas Gráficas</a></li>
+            <li><a href="shop.html?cat=Chasis">Chasis / Torres</a></li>
+            <li><a href="shop.html?cat=Perifericos">Periféricos</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h4>Navega por la Página</h4>
+          <hr>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="proyectos.html">Proyectos</a></li>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="shop.html">Lista de Productos</a></li>
+            <li><a href="contact.html">Contacto</a></li>
+          </ul>
         </div>
       </div>
+
+      <hr style="border-color: rgba(255,255,255,0.3);">
+      <p class="text-center mb-0" style="font-size: 0.9rem;">
+        © <span id="currentYear">2026</span> SUFODAP - Todos los derechos reservados
+      </p>
     </div>
   </footer>
 
-  <script src="js/jquery.min.js"></script>
-  <script src="js/bootstrap.bundle.min.js"></script>
+  <!-- Barra de Créditos -->
+  <div class="footer-credits">
+    <div class="container">
+      <p>
+        © 2026 Created With Visual Studio Code by
+        <a href="https://www.instagram.com/bhas_pg57/" target="_blank" rel="noopener" title="Estudiante de la Facultad de Ingeniería">
+          Santiago Primiciero - BHAS_PG57
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Redes Sociales Flotantes -->
+  <div class="social-floating">
+    <a href="https://www.facebook.com/share/1AhkuWNLar/?mibextid=wwXIfr" class="social-icon facebook" target="_blank" rel="noopener" aria-label="Facebook">
+      <i class="fab fa-facebook-f"></i>
+    </a>
+    <a href="https://www.instagram.com/sufodap_store?evlk=d2Y3cHAyMWpjZm4z" class="social-icon instagram" target="_blank" rel="noopener" aria-label="Instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://wa.me/573232661925" class="social-icon whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="https://www.tiktok.com/@sufodap?_r=1&_t=ZS-9Bq1LuYUz4v" class="social-icon tiktok" target="_blank" rel="noopener" aria-label="TikTok">
+      <i class="fab fa-tiktok"></i>
+    </a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/custom.js"></script>
   <script src="js/catalogo-destacado.js"></script>
   <script>
-    function renderProductos(lista) {
+    function renderProductos(lista, etiquetaFiltro) {
       const grid = document.getElementById('gridProductos');
       const res = document.getElementById('resultados');
+
       if (!lista.length) {
-        grid.innerHTML = '';
-        res.textContent = 'No se encontraron productos con ese filtro.';
+        const terminoBusqueda = encodeURIComponent(etiquetaFiltro || '');
+        const textoConsulta = etiquetaFiltro || 'este componente';
+        res.textContent = `Filtro: ${textoConsulta}`;
+        grid.innerHTML = `
+          <div class="col-12">
+            <div class="card border-0 shadow-sm text-center p-5" style="border-radius: 12px; background: #f9f9f9;">
+              <i class="fa fa-microchip fa-3x text-danger mb-3"></i>
+              <h4 class="font-weight-bold text-dark">No encontramos coincidencias para "${textoConsulta}"</h4>
+              <p class="text-muted mb-4">Puedes buscarlo en nuestra lista completa de más de 880 productos o cotizarlo directo por WhatsApp.</p>
+              <div class="d-flex justify-content-center flex-wrap" style="gap: 12px;">
+                <a href="shop.html?q=${terminoBusqueda}" class="btn btn-danger px-4" style="border-radius: 25px;">
+                  <i class="fa fa-search mr-1"></i> Buscar en Lista Completa
+                </a>
+                <button class="btn btn-success px-4" style="border-radius: 25px;" onclick="cotizarWhatsApp('${textoConsulta.replace(/'/g, "\\'")}')">
+                  <i class="fab fa-whatsapp mr-1"></i> Cotizar por WhatsApp
+                </button>
+                <button class="btn btn-outline-dark px-4" style="border-radius: 25px;" onclick="renderProductos(PRODUCTOS_TIENDA)">
+                  Ver todos
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
         return;
       }
-      res.textContent = `Mostrando ${lista.length} producto(s)`;
+
+      res.textContent = etiquetaFiltro
+        ? `Mostrando ${lista.length} producto(s) en "${etiquetaFiltro}"`
+        : `Mostrando ${lista.length} productos en catálogo`;
+
       grid.innerHTML = lista.map(p => `
         <div class="col-md-4 mb-4">
           <div class="card product-wap">
             <div class="card border-0 position-relative">
-              <img class="card-img" src="${p.imagen}" alt="${p.nombre}">
+              <img class="card-img" src="${p.imagen}" alt="${p.nombre}" onerror="this.onerror=null; this.src='images/logobanner.png';">
               <div class="card-img-overlay product-overlay d-flex align-items-center justify-content-center">
-                <a class="btn btn-danger text-white mr-2" href="producto.html?id=${p.id}" title="Ver detalle"><i class="far fa-eye"></i></a>
-                <button class="btn btn-success text-white" onclick="cotizarWhatsApp('${p.nombre.replace(/'/g, "\\'")}')" title="Cotizar por WhatsApp"><i class="fab fa-whatsapp"></i></button>
+                <button class="btn btn-success text-white font-weight-bold px-4 py-2" style="border-radius: 25px;" onclick="cotizarWhatsApp('${p.nombre.replace(/'/g, "\\'")}')">
+                  <i class="fab fa-whatsapp mr-1"></i> Cotizar
+                </button>
               </div>
             </div>
             <div class="card-body text-center">
               <div>
-                <span class="badge badge-dark mb-2">${p.categoria}</span>
-                <a href="producto.html?id=${p.id}" class="h3">${p.nombre}</a>
+                <span class="badge badge-dark mb-2">${p.categoria}${p.subcategoria ? ' · ' + p.subcategoria : ''}</span>
+                <div class="h3">${p.nombre}</div>
               </div>
               <div>
                 <p class="product-price mb-2">${p.precio}</p>
-                <a href="producto.html?id=${p.id}" class="btn btn-outline-dark btn-sm btn-block" style="border-radius: 20px;">Ver producto</a>
+                <button class="btn btn-success btn-sm btn-block font-weight-bold" style="border-radius: 20px;" onclick="cotizarWhatsApp('${p.nombre.replace(/'/g, "\\'")}')">
+                  <i class="fab fa-whatsapp mr-1"></i> Cotizar por WhatsApp
+                </button>
               </div>
             </div>
           </div>
@@ -244,29 +626,42 @@
 
     function filtrarTienda() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      if (!q) {
+        renderProductos(PRODUCTOS_TIENDA);
+        return;
+      }
       const filtrados = PRODUCTOS_TIENDA.filter(p =>
         p.nombre.toLowerCase().includes(q) ||
         p.categoria.toLowerCase().includes(q) ||
+        (p.subcategoria && p.subcategoria.toLowerCase().includes(q)) ||
         p.marca.toLowerCase().includes(q)
       );
-      renderProductos(filtrados);
+      renderProductos(filtrados, q);
     }
+
+    document.getElementById('searchInput').addEventListener('input', filtrarTienda);
 
     document.querySelectorAll('.filter-cat').forEach(el => {
       el.addEventListener('click', function (e) {
         e.preventDefault();
         const cat = this.dataset.cat;
+        const sub = this.dataset.sub;
         const brand = this.dataset.brand;
+
         if (cat === 'TODOS') {
           renderProductos(PRODUCTOS_TIENDA);
           return;
         }
+
+        const etiqueta = [cat, sub, brand].filter(Boolean).join(' - ');
         const filtrados = PRODUCTOS_TIENDA.filter(p => {
-          const matchCat = p.categoria === cat;
-          const matchBrand = brand ? p.marca === brand : true;
-          return matchCat && matchBrand;
+          const matchCat = p.categoria.toLowerCase() === cat.toLowerCase();
+          const matchSub = sub ? (p.subcategoria && p.subcategoria.toLowerCase() === sub.toLowerCase()) : true;
+          const matchBrand = brand ? (p.marca && p.marca.toLowerCase().includes(brand.toLowerCase())) : true;
+          return matchCat && matchSub && matchBrand;
         });
-        renderProductos(filtrados);
+
+        renderProductos(filtrados, etiqueta);
       });
     });
 
