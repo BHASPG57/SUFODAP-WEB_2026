@@ -1068,7 +1068,7 @@ const PRODUCTOS_TIENDA = [
     categoria: "Mouse",
     subcategoria: "",
     marca: "LOGITECH",
-    precio: "Cotizar precio",
+    precio: "355.900",
     imagen: "ftstienda/Mouse/Logitech/MOUSE G502 HERO KDA.png"
   },
   {
