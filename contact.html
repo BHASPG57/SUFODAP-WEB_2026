@@ -422,15 +422,16 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE
-    const firebaseConfig = {
-      apiKey: "TU_API_KEY",
-      authDomain: "TU_PROYECTO.firebaseapp.com",
-      projectId: "TU_PROYECTO",
-      storageBucket: "TU_PROYECTO.appspot.com",
-      messagingSenderId: "TU_SENDER_ID",
-      appId: "TU_APP_ID"
-    };
+const firebaseConfig = {
+  apiKey: "AIzaSyDXBWeJ8fyj6daVDWwo6x7Ca82WcVHnjmE",
+  authDomain: "sufodap-store.firebaseapp.com",
+  databaseURL: "https://sufodap-store-default-rtdb.firebaseio.com",
+  projectId: "sufodap-store",
+  storageBucket: "sufodap-store.firebasestorage.app",
+  messagingSenderId: "348377292355",
+  appId: "1:348377292355:web:02e9a37041c6766ae2bef6",
+  measurementId: "G-WM3M8YRMD6"
+};
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);

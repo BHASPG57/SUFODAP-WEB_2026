@@ -1,0 +1,287 @@
+LISTA DE IMÁGENES PENDIENTES POR SUBIR (128 en total)
+Guarda cada imagen con el nombre y carpeta exacta que aparece abajo:
+
+=== PROCESADORES (1) ===
+  [ ] Intel Core i5-14600K
+      Ruta esperada: ftstienda/Intel/Intel Core i5-14600K.png
+
+=== TARJETAS GRÁFICAS (16) ===
+  [ ] ASUS Dual GeForce RTX 4060 8GB OC
+      Ruta esperada: ftstienda/Tarjetas Graficas/Nvidia/ASUS/ASUS Dual RTX 4060.png
+  [ ] ASUS TUF Gaming GeForce RTX 4070 SUPER
+      Ruta esperada: ftstienda/Tarjetas Graficas/Nvidia/ASUS/ASUS TUF RTX 4070.png
+  [ ] MSI GeForce RTX 4060 Ventus 2X Black 8GB
+      Ruta esperada: ftstienda/Tarjetas Graficas/Nvidia/MSI/MSI RTX 4060 Ventus.png
+  [ ] MSI GeForce RTX 4070 Gaming X Slim
+      Ruta esperada: ftstienda/Tarjetas Graficas/Nvidia/MSI/MSI RTX 4070 Gaming.png
+  [ ] Gigabyte GeForce RTX 4060 Eagle OC 8GB
+      Ruta esperada: ftstienda/Tarjetas Graficas/Nvidia/Gigabyte/Gigabyte RTX 4060 Eagle.png
+  [ ] AORUS GeForce RTX 4070 Ti Master 12GB
+      Ruta esperada: ftstienda/Tarjetas Graficas/Nvidia/Gigabyte/AORUS RTX 4070 Ti.png
+  [ ] XFX Speedster SWFT 210 Radeon RX 7600 8GB
+      Ruta esperada: ftstienda/Tarjetas Graficas/Radeon/XFX/XFX RX 7600.png
+  [ ] XFX Speedster QICK 319 Radeon RX 7700 XT
+      Ruta esperada: ftstienda/Tarjetas Graficas/Radeon/XFX/XFX RX 7700 XT.png
+  [ ] Sapphire PULSE Radeon RX 7600 8GB GDDR6
+      Ruta esperada: ftstienda/Tarjetas Graficas/Radeon/Sapphire/Sapphire RX 7600.png
+  [ ] Sapphire NITRO+ Radeon RX 7800 XT 16GB
+      Ruta esperada: ftstienda/Tarjetas Graficas/Radeon/Sapphire/Sapphire RX 7800 XT.png
+  [ ] PowerColor Fighter Radeon RX 6600 8GB
+      Ruta esperada: ftstienda/Tarjetas Graficas/Radeon/PowerColor/PowerColor RX 6600.png
+  [ ] PowerColor Hellhound Radeon RX 7700 XT
+      Ruta esperada: ftstienda/Tarjetas Graficas/Radeon/PowerColor/PowerColor RX 7700 XT.png
+  [ ] ASRock Intel Arc A750 Challenger D 8GB
+      Ruta esperada: ftstienda/Tarjetas Graficas/Intel Arc/ASRock/ASRock Arc A750.png
+  [ ] ASRock Intel Arc A770 Phantom Gaming 16GB
+      Ruta esperada: ftstienda/Tarjetas Graficas/Intel Arc/ASRock/ASRock Arc A770.png
+  [ ] GUNNIR Intel Arc A750 Photon 8GB OC
+      Ruta esperada: ftstienda/Tarjetas Graficas/Intel Arc/Gunnir/GUNNIR Arc A750.png
+  [ ] GUNNIR Intel Arc A770 Flux 16GB OC
+      Ruta esperada: ftstienda/Tarjetas Graficas/Intel Arc/Gunnir/GUNNIR Arc A770.png
+
+=== MEMORIAS RAM (10) ===
+  [ ] G.Skill Trident Z5 RGB 32GB (2x16GB) DDR5
+      Ruta esperada: ftstienda/RAM/GSkill/GSkill Trident Z5 RGB.png
+  [ ] G.Skill Trident Z Neo 16GB (2x8GB) DDR4
+      Ruta esperada: ftstienda/RAM/GSkill/GSkill Trident Z Neo.png
+  [ ] Corsair Vengeance RGB Pro 16GB (2x8GB) DDR4
+      Ruta esperada: ftstienda/RAM/Corsair/Corsair Vengeance RGB Pro.png
+  [ ] Corsair Vengeance DDR5 32GB (2x16GB) 6000MHz
+      Ruta esperada: ftstienda/RAM/Corsair/Corsair Vengeance DDR5.png
+  [ ] Patriot Viper Steel 16GB (2x8GB) DDR4 3200MHz
+      Ruta esperada: ftstienda/RAM/Patriot/Patriot Viper Steel.png
+  [ ] Patriot Viper Venom RGB 32GB (2x16GB) DDR5
+      Ruta esperada: ftstienda/RAM/Patriot/Patriot Viper Venom.png
+  [ ] Kingston FURY Beast 16GB (2x8GB) DDR4 3200MHz
+      Ruta esperada: ftstienda/RAM/Kingston/Kingston Fury Beast DDR4.png
+  [ ] Kingston FURY Beast RGB 32GB (2x16GB) DDR5
+      Ruta esperada: ftstienda/RAM/Kingston/Kingston Fury Beast DDR5.png
+  [ ] Memoria RAM Samsung 16GB DDR4 3200MHz
+      Ruta esperada: ftstienda/RAM/Samsung/Samsung RAM DDR4.png
+  [ ] Memoria RAM Samsung 16GB DDR5 4800MHz
+      Ruta esperada: ftstienda/RAM/Samsung/Samsung RAM DDR5.png
+
+=== MOTHER BOARDS (4) ===
+  [ ] ASUS TUF Gaming B550M-PLUS WiFi II
+      Ruta esperada: ftstienda/Mother Boards/ASUS/ASUS TUF B550M.png
+  [ ] ASUS ROG Strix B650-A Gaming WiFi AM5
+      Ruta esperada: ftstienda/Mother Boards/ASUS/ASUS ROG B650.png
+  [ ] ASRock B550M Pro4 Micro-ATX AM4
+      Ruta esperada: ftstienda/Mother Boards/ASRock/ASRock B550M Pro4.png
+  [ ] ASRock B650M PG Riptide WiFi AM5
+      Ruta esperada: ftstienda/Mother Boards/ASRock/ASRock B650M Riptide.png
+
+=== FUENTES DE PODER (10) ===
+  [ ] Fuente Cougar VTE 600W 80 Plus Bronze
+      Ruta esperada: ftstienda/Fuentes/Cougar/Cougar VTE 600W.png
+  [ ] Fuente Cougar GEX 750W 80 Plus Gold Modular
+      Ruta esperada: ftstienda/Fuentes/Cougar/Cougar GEX 750W.png
+  [ ] Fuente AZZA PSAZ 650W 80 Plus Bronze
+      Ruta esperada: ftstienda/Fuentes/AZZA/AZZA 650W Bronze.png
+  [ ] Fuente AZZA PSAZ 750W ARGB 80 Plus Bronze
+      Ruta esperada: ftstienda/Fuentes/AZZA/AZZA 750W ARGB.png
+  [ ] Fuente Corsair CX650 650W 80 Plus Bronze
+      Ruta esperada: ftstienda/Fuentes/Corsair/Corsair CX650.png
+  [ ] Fuente Corsair RM750e 750W 80 Plus Gold Modular
+      Ruta esperada: ftstienda/Fuentes/Corsair/Corsair RM750e.png
+  [ ] Fuente XPG Pylon 650W 80 Plus Bronze
+      Ruta esperada: ftstienda/Fuentes/XPG/XPG Pylon 650W.png
+  [ ] Fuente XPG Core Reactor 750W 80 Plus Gold
+      Ruta esperada: ftstienda/Fuentes/XPG/XPG Core Reactor 750W.png
+  [ ] Fuente Thermaltake Smart 600W 80 Plus White
+      Ruta esperada: ftstienda/Fuentes/Thermaltake/Thermaltake Smart 600W.png
+  [ ] Fuente Thermaltake Toughpower GF1 750W Gold
+      Ruta esperada: ftstienda/Fuentes/Thermaltake/Thermaltake GF1 750W.png
+
+=== ALMACENAMIENTO INTERNO (21) ===
+  [ ] Disco Duro Seagate Barracuda 1TB 7200RPM
+      Ruta esperada: ftstienda/Almacenamiento Interno/HDD/Seagate 1TB.png
+  [ ] Disco Duro Seagate Barracuda 2TB SATA 3
+      Ruta esperada: ftstienda/Almacenamiento Interno/HDD/Seagate 2TB.png
+  [ ] Disco Duro WD Blue 1TB 7200RPM SATA
+      Ruta esperada: ftstienda/Almacenamiento Interno/HDD/WD Blue 1TB.png
+  [ ] Disco Duro WD Blue 2TB 3.5 SATA 6Gb/s
+      Ruta esperada: ftstienda/Almacenamiento Interno/HDD/WD Blue 2TB.png
+  [ ] Disco Duro Toshiba P300 1TB 7200RPM
+      Ruta esperada: ftstienda/Almacenamiento Interno/HDD/Toshiba P300 1TB.png
+  [ ] Disco Duro Toshiba P300 2TB Alto Rendimiento
+      Ruta esperada: ftstienda/Almacenamiento Interno/HDD/Toshiba P300 2TB.png
+  [ ] SSD Patriot P210 512GB SATA III 2.5
+      Ruta esperada: ftstienda/Almacenamiento Interno/SSD 2.5/Patriot P210 512GB.png
+  [ ] SSD Patriot Burst Elite 960GB SATA 2.5
+      Ruta esperada: ftstienda/Almacenamiento Interno/SSD 2.5/Patriot Burst 960GB.png
+  [ ] DISCO CRUCIAL BX500 480GB SSD 2.5
+      Ruta esperada: ftstienda/Almacenamiento Interno/SSD 2.5/Crucial BX500 480GB.png
+  [ ] SSD Samsung 870 EVO 500GB SATA 2.5
+      Ruta esperada: ftstienda/Almacenamiento Interno/SSD 2.5/Samsung 870 EVO 500GB.png
+  [ ] SSD Samsung 870 EVO 1TB SATA 2.5
+      Ruta esperada: ftstienda/Almacenamiento Interno/SSD 2.5/Samsung 870 EVO 1TB.png
+  [ ] SSD Kingston A400 480GB SATA III 2.5
+      Ruta esperada: ftstienda/Almacenamiento Interno/SSD 2.5/Kingston A400 480GB.png
+  [ ] SSD Kingston A400 960GB SATA III 2.5
+      Ruta esperada: ftstienda/Almacenamiento Interno/SSD 2.5/Kingston A400 960GB.png
+  [ ] SSD M.2 NVMe Patriot P300 512GB PCIe Gen3
+      Ruta esperada: ftstienda/Almacenamiento Interno/SSD M.2/Patriot P300 512GB.png
+  [ ] SSD M.2 NVMe Patriot Viper VP4300 Lite 1TB
+      Ruta esperada: ftstienda/Almacenamiento Interno/SSD M.2/Patriot VP4300 1TB.png
+  [ ] SSD M.2 NVMe Crucial P3 Plus 500GB Gen4
+      Ruta esperada: ftstienda/Almacenamiento Interno/SSD M.2/Crucial P3 Plus 500GB.png
+  [ ] SSD M.2 NVMe Crucial P3 Plus 1TB Gen4
+      Ruta esperada: ftstienda/Almacenamiento Interno/SSD M.2/Crucial P3 Plus 1TB.png
+  [ ] SSD M.2 NVMe Samsung 980 500GB PCIe 3.0
+      Ruta esperada: ftstienda/Almacenamiento Interno/SSD M.2/Samsung 980 500GB.png
+  [ ] SSD M.2 NVMe Samsung 990 PRO 1TB PCIe 4.0
+      Ruta esperada: ftstienda/Almacenamiento Interno/SSD M.2/Samsung 990 PRO 1TB.png
+  [ ] SSD M.2 NVMe Kingston NV2 500GB PCIe 4.0
+      Ruta esperada: ftstienda/Almacenamiento Interno/SSD M.2/Kingston NV2 500GB.png
+  [ ] SSD M.2 NVMe Kingston NV2 1TB PCIe 4.0
+      Ruta esperada: ftstienda/Almacenamiento Interno/SSD M.2/Kingston NV2 1TB.png
+
+=== CHASIS (12) ===
+  [ ] Chasis Cooler Master MasterBox Q300L (Micro-ATX)
+      Ruta esperada: ftstienda/Chasis/Cooler Master/Cooler Master Q300L.png
+  [ ] Chasis Cooler Master CMP 520 ARGB (ATX)
+      Ruta esperada: ftstienda/Chasis/Cooler Master/Cooler Master CMP 520.png
+  [ ] Chasis XPG Valor Air Mid-Tower 4x120mm (ATX)
+      Ruta esperada: ftstienda/Chasis/XPG/XPG Valor Air.png
+  [ ] Chasis XPG Starker Air Vidrio Templado (ATX)
+      Ruta esperada: ftstienda/Chasis/XPG/XPG Starker Air.png
+  [ ] Chasis Gigabyte C200 Glass RGB (ATX)
+      Ruta esperada: ftstienda/Chasis/Gigabyte/Gigabyte C200 Glass.png
+  [ ] Chasis AORUS C300 Glass RGB (ATX)
+      Ruta esperada: ftstienda/Chasis/Gigabyte/AORUS C300 Glass.png
+  [ ] Chasis Gamer Wattana Obelisk ARGB (ATX)
+      Ruta esperada: ftstienda/Chasis/Wattana/Wattana Obelisk.png
+  [ ] Chasis Gamer Wattana Heka Vidrio Templado (Micro-ATX)
+      Ruta esperada: ftstienda/Chasis/Wattana/Wattana Heka.png
+  [ ] Chasis Thermaltake S100 TG Snow (Micro-ATX)
+      Ruta esperada: ftstienda/Chasis/Thermaltake/Thermaltake S100.png
+  [ ] Chasis Thermaltake V250 TG ARGB (ATX)
+      Ruta esperada: ftstienda/Chasis/Thermaltake/Thermaltake V250.png
+  [ ] Chasis Power Group L25 Vidrio Templado (ATX)
+      Ruta esperada: ftstienda/Chasis/Power Group/Power Group L25.png
+  [ ] Chasis Power Group X12 RGB (Micro-ATX)
+      Ruta esperada: ftstienda/Chasis/Power Group/Power Group X12.png
+
+=== REFRIGERACIÓN (10) ===
+  [ ] Disipador Cooler Master Hyper 212 Spectrum V3
+      Ruta esperada: ftstienda/Refrigeracion/Aire/Cooler Master Hyper 212.png
+  [ ] Disipador Cooler Master Hyper 620S Dual Tower
+      Ruta esperada: ftstienda/Refrigeracion/Aire/Cooler Master Hyper 620S.png
+  [ ] Disipador Cougar Forza 50 Essential
+      Ruta esperada: ftstienda/Refrigeracion/Aire/Cougar Forza 50.png
+  [ ] Disipador Cougar Forza 85 ARGB
+      Ruta esperada: ftstienda/Refrigeracion/Aire/Cougar Forza 85.png
+  [ ] Refrigeración Líquida Cooler Master MasterLiquid 240L
+      Ruta esperada: ftstienda/Refrigeracion/Liquida/Cooler Master 240L.png
+  [ ] Refrigeración Líquida Cooler Master MasterLiquid 360L
+      Ruta esperada: ftstienda/Refrigeracion/Liquida/Cooler Master 360L.png
+  [ ] Refrigeración Líquida Cougar Poseidon GT 240 ARGB
+      Ruta esperada: ftstienda/Refrigeracion/Liquida/Cougar Poseidon 240.png
+  [ ] Refrigeración Líquida Cougar Aqua ARGB 360
+      Ruta esperada: ftstienda/Refrigeracion/Liquida/Cougar Aqua 360.png
+  [ ] Refrigeración Líquida AORUS Waterforce X 240
+      Ruta esperada: ftstienda/Refrigeracion/Liquida/AORUS Waterforce 240.png
+  [ ] Refrigeración Líquida Gigabyte Gaming 360 ARGB
+      Ruta esperada: ftstienda/Refrigeracion/Liquida/Gigabyte Gaming 360.png
+
+=== MONITORES (9) ===
+  [ ] Monitor Gamer LG UltraGear 24\
+      Ruta esperada: ftstienda/Monitores/LG/LG UltraGear 24.png
+  [ ] Monitor Gamer Samsung Odyssey G3 24\
+      Ruta esperada: ftstienda/Monitores/Samsung/Samsung Odyssey G3 24.png
+  [ ] Monitor Curvo Samsung Odyssey G5 27\
+      Ruta esperada: ftstienda/Monitores/Samsung/Samsung Odyssey G5 27.png
+  [ ] Monitor Gamer Gigabyte G24F 2 24\
+      Ruta esperada: ftstienda/Monitores/Gigabyte/Gigabyte G24F 2.png
+  [ ] Monitor Gamer Gigabyte GS27QC 27\
+      Ruta esperada: ftstienda/Monitores/Gigabyte/Gigabyte GS27QC.png
+  [ ] Monitor Gamer ASUS TUF Gaming VG249Q1A 23.8\
+      Ruta esperada: ftstienda/Monitores/ASUS/ASUS TUF VG249Q1A.png
+  [ ] Monitor Gamer ASUS ROG Strix XG27ACS 27\
+      Ruta esperada: ftstienda/Monitores/ASUS/ASUS ROG XG27ACS.png
+  [ ] Monitor Gamer AOC 24G2SPE 24\
+      Ruta esperada: ftstienda/Monitores/AOC/AOC 24G2SPE.png
+  [ ] Monitor Gamer Curvo AOC C27G2Z 27\
+      Ruta esperada: ftstienda/Monitores/AOC/AOC C27G2Z.png
+
+=== TECLADO (8) ===
+  [ ] Teclado Mecánico Logitech G Pro TKL
+      Ruta esperada: ftstienda/Teclado/Logitech/Logitech G Pro.png
+  [ ] Teclado Gamer Logitech G213 Prodigy RGB
+      Ruta esperada: ftstienda/Teclado/Logitech/Logitech G213.png
+  [ ] Teclado Mecánico XPG Summoner RGB Cherry MX
+      Ruta esperada: ftstienda/Teclado/XPG/XPG Summoner.png
+  [ ] Teclado Gamer XPG Mage Mecánico RGB
+      Ruta esperada: ftstienda/Teclado/XPG/XPG Mage.png
+  [ ] Teclado Gamer Razer Ornata V3 X
+      Ruta esperada: ftstienda/Teclado/Razer/Razer Ornata V3.png
+  [ ] Teclado Mecánico Razer BlackWidow V3
+      Ruta esperada: ftstienda/Teclado/Razer/Razer BlackWidow V3.png
+  [ ] Teclado Mecánico Redragon Kumara K552 RGB
+      Ruta esperada: ftstienda/Teclado/Redragon/Redragon Kumara K552.png
+  [ ] Teclado Mecánico Inalámbrico Redragon Dragonborn K630
+      Ruta esperada: ftstienda/Teclado/Redragon/Redragon Dragonborn K630.png
+
+=== MOUSE (5) ===
+  [ ] Mouse Gamer Logitech G203 Lightsync RGB
+      Ruta esperada: ftstienda/Mouse/Logitech/Logitech G203.png
+  [ ] Mouse Gamer Razer DeathAdder Essential
+      Ruta esperada: ftstienda/Mouse/Razer/Razer DeathAdder Essential.png
+  [ ] Mouse Gamer Razer Cobra RGB Ultra Ligero
+      Ruta esperada: ftstienda/Mouse/Razer/Razer Cobra.png
+  [ ] Mouse Gamer Redragon Cobra M711 Chroma RGB
+      Ruta esperada: ftstienda/Mouse/Redragon/Redragon Cobra M711.png
+  [ ] Mouse Gamer Inalámbrico Redragon Storm Pro M808
+      Ruta esperada: ftstienda/Mouse/Redragon/Redragon Storm Pro.png
+
+=== ALMACENAMIENTO EXTERNO (6) ===
+  [ ] Disco Duro Externo Toshiba Canvio Basics 1TB USB 3.0
+      Ruta esperada: ftstienda/Almacenamiento Externo/HDD/Toshiba Canvio 1TB.png
+  [ ] Disco Duro Externo Toshiba Canvio Basics 2TB USB 3.0
+      Ruta esperada: ftstienda/Almacenamiento Externo/HDD/Toshiba Canvio 2TB.png
+  [ ] SSD Externo ADATA SD620 512GB USB 3.2
+      Ruta esperada: ftstienda/Almacenamiento Externo/SSD/ADATA SD620 512GB.png
+  [ ] SSD Externo ADATA SE760 1TB USB-C
+      Ruta esperada: ftstienda/Almacenamiento Externo/SSD/ADATA SE760 1TB.png
+  [ ] Memoria USB Kingston DataTraveler Exodia 64GB USB 3.2
+      Ruta esperada: ftstienda/Almacenamiento Externo/USB/Kingston Exodia 64GB.png
+  [ ] Memoria USB Kingston DataTraveler Exodia 128GB USB 3.2
+      Ruta esperada: ftstienda/Almacenamiento Externo/USB/Kingston Exodia 128GB.png
+
+=== PORTÁTILES (10) ===
+  [ ] Portátil Gamer Lenovo LOQ 15\
+      Ruta esperada: ftstienda/Portatiles/Lenovo/Lenovo LOQ 15.png
+  [ ] Portátil Lenovo IdeaPad Slim 3 Ryzen 5 16GB RAM
+      Ruta esperada: ftstienda/Portatiles/Lenovo/Lenovo IdeaPad Slim 3.png
+  [ ] Portátil Gamer ASUS TUF Gaming F15 Core i5 RTX 3050
+      Ruta esperada: ftstienda/Portatiles/ASUS/ASUS TUF F15.png
+  [ ] Portátil ASUS VivoBook 15 Ryzen 7 16GB SSD 512GB
+      Ruta esperada: ftstienda/Portatiles/ASUS/ASUS VivoBook 15.png
+  [ ] Portátil Gamer MSI Thin 15 Core i5 RTX 4050 144Hz
+      Ruta esperada: ftstienda/Portatiles/MSI/MSI Thin 15.png
+  [ ] Portátil Gamer MSI Cyborg 15 Core i7 RTX 4060
+      Ruta esperada: ftstienda/Portatiles/MSI/MSI Cyborg 15.png
+  [ ] Portátil Gamer Gigabyte G5 KF5 Core i5 RTX 4060
+      Ruta esperada: ftstienda/Portatiles/Gigabyte/Gigabyte G5 KF5.png
+  [ ] Portátil Gamer Gigabyte AORUS 15 Core i7 RTX 4070
+      Ruta esperada: ftstienda/Portatiles/Gigabyte/AORUS 15.png
+  [ ] Portátil Gamer HP Victus 15 Ryzen 5 RTX 3050
+      Ruta esperada: ftstienda/Portatiles/HP/HP Victus 15.png
+  [ ] Portátil HP Pavilion 15 Core i5 16GB SSD 512GB
+      Ruta esperada: ftstienda/Portatiles/HP/HP Pavilion 15.png
+
+=== ALL IN ONE (6) ===
+  [ ] All In One Lenovo IdeaCentre AIO 3 24\
+      Ruta esperada: ftstienda/All In One/Lenovo/Lenovo IdeaCentre AIO 3.png
+  [ ] All In One Lenovo ThinkCentre Neo 30a 24\
+      Ruta esperada: ftstienda/All In One/Lenovo/Lenovo ThinkCentre Neo.png
+  [ ] All In One ASUS A3402 23.8\
+      Ruta esperada: ftstienda/All In One/ASUS/ASUS A3402.png
+  [ ] All In One ASUS M3402 23.8\
+      Ruta esperada: ftstienda/All In One/ASUS/ASUS M3402.png
+  [ ] All In One HP 24-cb1005la 23.8\
+      Ruta esperada: ftstienda/All In One/HP/HP All In One 24.png
+  [ ] All In One HP Pavilion 27\
+      Ruta esperada: ftstienda/All In One/HP/HP Pavilion 27 AIO.png
+
