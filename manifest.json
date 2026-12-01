@@ -1,0 +1,21 @@
+{
+  "name": "SUFODAP Admin - Cotizaciones",
+  "short_name": "SUFODAP App",
+  "description": "Panel de mensajes y cotizaciones en tiempo real de SUFODAP",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#141517",
+  "theme_color": "#d90429",
+  "icons": [
+    {
+      "src": "images/logobanner.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/logobanner.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

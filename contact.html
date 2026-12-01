@@ -183,7 +183,7 @@
             </div>
           </div>
 
-          <form id="formContactoSufodap" onsubmit="enviarConsultaWhatsApp(event)">
+          <form id="formContactoSufodap">
             <input type="hidden" id="formMotivo" value="Cotizar PC a medida">
 
             <div class="form-row">
@@ -198,6 +198,11 @@
                   <option value="Envío nacional (Otra ciudad)">Envío nacional (Otra ciudad)</option>
                 </select>
               </div>
+            </div>
+
+            <div class="form-group">
+              <label for="formTelefono">Tu WhatsApp o Teléfono de contacto</label>
+              <input type="tel" class="form-control" id="formTelefono" placeholder="Ej. 300 123 4567" required>
             </div>
 
             <div class="form-group">
@@ -293,7 +298,7 @@
       </div>
     </div>
 
-    <!-- Sección Acerca de Nosotros (Limpia, sin carrusel antiguo) -->
+    <!-- Sección Acerca de Nosotros -->
     <section class="pt-4 mt-3">
       <div class="row">
         <div class="col-md-4 mb-3">
@@ -321,7 +326,7 @@
     </section>
   </main>
 
-  <!-- Footer Principal Rojo (único punto con los teléfonos y enlaces para no repetir) -->
+  <!-- Footer Principal Rojo -->
   <footer class="footer-sufodap">
     <div class="container">
       <div class="row">
@@ -413,8 +418,23 @@
   <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/custom.js"></script>
-  <script>
-    // Selección de pills de motivo
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE
+    const firebaseConfig = {
+      apiKey: "TU_API_KEY",
+      authDomain: "TU_PROYECTO.firebaseapp.com",
+      projectId: "TU_PROYECTO",
+      storageBucket: "TU_PROYECTO.appspot.com",
+      messagingSenderId: "TU_SENDER_ID",
+      appId: "TU_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
     document.querySelectorAll('.motivo-pill').forEach(pill => {
       pill.addEventListener('click', function () {
         document.querySelectorAll('.motivo-pill').forEach(p => p.classList.remove('active'));
@@ -423,29 +443,55 @@
       });
     });
 
-    function construirMensaje() {
+    async function guardarEnFirebase() {
       const motivo = document.getElementById('formMotivo').value;
       const nombre = document.getElementById('formNombre').value.trim();
       const ciudad = document.getElementById('formCiudad').value;
-      const msg = document.getElementById('formMensaje').value.trim();
+      const telefono = document.getElementById('formTelefono').value.trim();
+      const mensaje = document.getElementById('formMensaje').value.trim();
 
-      return `Hola SUFODAP, soy ${nombre || 'un cliente'}.\n• Motivo: ${motivo}\n• Entrega: ${ciudad}\n• Consulta: ${msg}`;
+      await addDoc(collection(db, "consultas_sufodap"), {
+        motivo,
+        nombre,
+        ciudad,
+        telefono,
+        mensaje,
+        estado: "nuevo",
+        fecha: serverTimestamp()
+      });
+
+      return `Hola SUFODAP, soy ${nombre}.\n• Motivo: ${motivo}\n• Entrega: ${ciudad}\n• Teléfono: ${telefono}\n• Consulta: ${mensaje}`;
     }
 
-    function enviarConsultaWhatsApp(e) {
+    document.getElementById('formContactoSufodap').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const texto = encodeURIComponent(construirMensaje());
-      window.open(`https://wa.me/573232661925?text=${texto}`, '_blank', 'noopener');
-    }
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i> Enviando...';
 
-    function enviarConsultaCorreo() {
+      try {
+        const texto = await guardarEnFirebase();
+        e.target.reset();
+        alert("¡Consulta enviada! También abriremos WhatsApp por si deseas chatear de inmediato.");
+        window.open(`https://wa.me/573232661925?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+      } catch (err) {
+        console.error(err);
+        alert("No se pudo guardar en el servidor, abriendo WhatsApp directo...");
+        const msg = document.getElementById('formMensaje').value.trim();
+        window.open(`https://wa.me/573232661925?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fab fa-whatsapp mr-2"></i> Enviar por WhatsApp';
+      }
+    });
+
+    window.enviarConsultaCorreo = async function () {
       const form = document.getElementById('formContactoSufodap');
       if (!form.reportValidity()) return;
+      const texto = await guardarEnFirebase();
       const motivo = document.getElementById('formMotivo').value;
-      const asunto = encodeURIComponent(`${motivo} - Consulta Web SUFODAP`);
-      const cuerpo = encodeURIComponent(construirMensaje());
-      window.location.href = `mailto:sufodapstore@gmail.com?subject=${asunto}&body=${cuerpo}`;
-    }
+      window.location.href = `mailto:sufodapstore@gmail.com?subject=${encodeURIComponent(motivo + ' - SUFODAP')}&body=${encodeURIComponent(texto)}`;
+    };
   </script>
 </body>
 </html>

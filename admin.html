@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>SUFODAP Admin | Cotizaciones</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#d90429">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="images/logobanner.png">
+  <link rel="apple-touch-icon" href="images/logobanner.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      background-color: #121316;
+      color: #f1f3f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .topbar {
+      background: #1c1e22;
+      border-bottom: 2px solid #d90429;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .login-box {
+      max-width: 400px;
+      margin: 80px auto;
+      background: #1c1e22;
+      border: 1px solid #2c3036;
+      border-radius: 16px;
+      padding: 32px 26px;
+    }
+    .form-control-dark {
+      background: #121316;
+      border: 1px solid #343a40;
+      color: #fff;
+      border-radius: 10px;
+    }
+    .form-control-dark:focus {
+      background: #121316;
+      color: #fff;
+      border-color: #d90429;
+      box-shadow: none;
+    }
+    .msg-card {
+      background: #1c1e22;
+      border: 1px solid #2b2f36;
+      border-left: 4px solid #d90429;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: opacity 0.2s ease;
+    }
+    .msg-card.atendido {
+      border-left-color: #25D366;
+      opacity: 0.72;
+    }
+    .pill-filter {
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <header class="topbar d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center">
+      <img src="images/logobanner.png" alt="SUFODAP" style="height: 32px;" class="mr-2">
+      <strong class="text-white">SUFODAP <span class="text-danger">Admin</span></strong>
+    </div>
+    <div id="headerActions" class="d-none">
+      <span id="badgeNuevos" class="badge badge-danger mr-2 p-2">0 nuevos</span>
+      <button id="btnLogout" class="btn btn-sm btn-outline-light" title="Cerrar sesión">
+        <i class="fa fa-sign-out-alt"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Vista Login -->
+  <main class="container">
+    <div id="vistaLogin" class="login-box">
+      <div class="text-center mb-4">
+        <img src="images/logo.png" alt="SUFODAP" style="max-height: 55px;" class="mb-3">
+        <h4 class="font-weight-bold mb-1">Acceso Administrador</h4>
+        <p class="text-muted small">Ingresa con tu cuenta de SUFODAP</p>
+      </div>
+      <form id="formLogin">
+        <div class="form-group">
+          <label class="small text-muted">Correo</label>
+          <input type="email" id="loginEmail" class="form-control form-control-dark" placeholder="sufodapstore@gmail.com" required>
+        </div>
+        <div class="form-group">
+          <label class="small text-muted">Contraseña</label>
+          <input type="password" id="loginPass" class="form-control form-control-dark" placeholder="••••••••" required>
+        </div>
+        <div id="loginError" class="text-danger small mb-3 d-none"></div>
+        <button type="submit" class="btn btn-danger btn-block font-weight-bold py-2" style="border-radius: 25px;">
+          Entrar al Panel
+        </button>
+      </form>
+    </div>
+
+    <!-- Vista Panel de Mensajes -->
+    <div id="vistaPanel" class="py-4 d-none">
+      <div class="d-flex justify-content-between align-items-center flex-wrap mb-3" style="gap: 8px;">
+        <div>
+          <button class="btn btn-sm btn-danger pill-filter filtro-estado" data-estado="TODOS">Todos</button>
+          <button class="btn btn-sm btn-outline-light pill-filter filtro-estado" data-estado="nuevo">Pendientes</button>
+          <button class="btn btn-sm btn-outline-light pill-filter filtro-estado" data-estado="atendido">Atendidos</button>
+        </div>
+        <a href="index.html" class="small text-muted"><i class="fa fa-globe mr-1"></i> Ir a la web</a>
+      </div>
+
+      <div id="listaMensajes">
+        <p class="text-center text-muted py-5">Cargando mensajes...</p>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+  apiKey: "AIzaSyDXBWeJ8fyj6daVDWwo6x7Ca82WcVHnjmE",
+  authDomain: "sufodap-store.firebaseapp.com",
+  databaseURL: "https://sufodap-store-default-rtdb.firebaseio.com",
+  projectId: "sufodap-store",
+  storageBucket: "sufodap-store.firebasestorage.app",
+  messagingSenderId: "348377292355",
+  appId: "1:348377292355:web:02e9a37041c6766ae2bef6",
+  measurementId: "G-WM3M8YRMD6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let mensajesCache = [];
+    let filtroActual = "TODOS";
+
+    const vistaLogin = document.getElementById('vistaLogin');
+    const vistaPanel = document.getElementById('vistaPanel');
+    const headerActions = document.getElementById('headerActions');
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        vistaLogin.classList.add('d-none');
+        vistaPanel.classList.remove('d-none');
+        headerActions.classList.remove('d-none');
+        escucharMensajes();
+      } else {
+        vistaLogin.classList.remove('d-none');
+        vistaPanel.classList.add('d-none');
+        headerActions.classList.add('d-none');
+      }
+    });
+
+    document.getElementById('formLogin').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      const errBox = document.getElementById('loginError');
+      errBox.classList.add('d-none');
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        errBox.textContent = "Correo o contraseña incorrectos.";
+        errBox.classList.remove('d-none');
+      }
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', () => signOut(auth));
+
+    function escucharMensajes() {
+      const q = query(collection(db, "consultas_sufodap"), orderBy("fecha", "desc"));
+      onSnapshot(q, (snapshot) => {
+        mensajesCache = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        const nuevos = mensajesCache.filter(m => m.estado !== "atendido").length;
+        document.getElementById('badgeNuevos').textContent = `${nuevos} nuevo(s)`;
+        renderMensajes();
+      });
+    }
+
+    function renderMensajes() {
+      const contenedor = document.getElementById('listaMensajes');
+      const filtrados = mensajesCache.filter(m => {
+        if (filtroActual === "TODOS") return true;
+        return (m.estado || "nuevo") === filtroActual;
+      });
+
+      if (!filtrados.length) {
+        contenedor.innerHTML = `<div class="text-center text-muted py-5">No hay mensajes en esta vista.</div>`;
+        return;
+      }
+
+      contenedor.innerHTML = filtrados.map(m => {
+        const esAtendido = m.estado === "atendido";
+        const fechaTxt = m.fecha && m.fecha.toDate
+          ? m.fecha.toDate().toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' })
+          : 'Reciente';
+        const telLimpio = (m.telefono || "").replace(/\D/g, "");
+        const waLink = telLimpio
+          ? `https://wa.me/${telLimpio.startsWith('57') ? telLimpio : '57' + telLimpio}?text=${encodeURIComponent(`Hola ${m.nombre}, te escribimos de SUFODAP respecto a tu consulta sobre "${m.motivo}".`)}`
+          : "";
+
+        return `
+          <div class="msg-card ${esAtendido ? 'atendido' : ''}">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <span class="badge ${esAtendido ? 'badge-success' : 'badge-danger'} mr-1">${m.motivo || 'Consulta'}</span>
+                <span class="badge badge-secondary">${m.ciudad || 'Colombia'}</span>
+              </div>
+              <small class="text-muted">${fechaTxt}</small>
+            </div>
+            <h5 class="h6 font-weight-bold text-white mb-1">${m.nombre || 'Cliente'}</h5>
+            <p class="small text-info mb-2">
+              ${m.telefono ? `<i class="fa fa-phone mr-1"></i> ${m.telefono}` : ''}
+              ${m.correo ? ` · <i class="fa fa-envelope mr-1"></i> ${m.correo}` : ''}
+            </p>
+            <p class="mb-3 text-light" style="font-size: 0.94rem; white-space: pre-line;">${m.mensaje || ''}</p>
+            <div class="d-flex flex-wrap" style="gap: 8px;">
+              ${waLink ? `<a href="${waLink}" target="_blank" rel="noopener" class="btn btn-sm btn-success"><i class="fab fa-whatsapp mr-1"></i> Responder</a>` : ''}
+              <button class="btn btn-sm btn-outline-light" onclick="toggleEstado('${m.id}', '${esAtendido ? 'nuevo' : 'atendido'}')">
+                <i class="fa ${esAtendido ? 'fa-undo' : 'fa-check'} mr-1"></i> ${esAtendido ? 'Marcar pendiente' : 'Marcar atendido'}
+              </button>
+              <button class="btn btn-sm btn-outline-danger ml-auto" onclick="eliminarMensaje('${m.id}')" title="Eliminar">
+                <i class="fa fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleEstado = async (id, nuevoEstado) => {
+      await updateDoc(doc(db, "consultas_sufodap", id), { estado: nuevoEstado });
+    };
+
+    window.eliminarMensaje = async (id) => {
+      if (confirm("¿Eliminar esta consulta?")) {
+        await deleteDoc(doc(db, "consultas_sufodap", id));
+      }
+    };
+
+    document.querySelectorAll('.filtro-estado').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.filtro-estado').forEach(b => {
+          b.classList.remove('btn-danger');
+          b.classList.add('btn-outline-light');
+        });
+        this.classList.remove('btn-outline-light');
+        this.classList.add('btn-danger');
+        filtroActual = this.dataset.estado;
+        renderMensajes();
+      });
+    });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>
