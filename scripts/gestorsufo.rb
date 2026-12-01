@@ -427,13 +427,30 @@ def generar_seo
   puts "🗺️ Sitemap y robots.txt generados."
 end
 
-def publicar_github
+def publicar_produccion
+  puts "\n📦 Estado actual de archivos:"
   system("git status -s")
-  print "\nMensaje del commit: "
+
+  print "\n📝 Mensaje del commit (Enter para automático): "
   msg = gets.chomp.strip
-  msg = "Actualizacion SUFODAP #{Time.now.strftime('%Y-%m-%d')}" if msg.empty?
-  if system("git add .") && system("git commit -m \"#{msg}\"") && system("git push origin main")
-    puts "✅ ¡Subido a GitHub!"
+  msg = "Actualizacion SUFODAP #{Time.now.strftime('%Y-%m-%d %H:%M')}" if msg.empty?
+
+  puts "\n1/2 🐙 Respaldando código en GitHub..."
+  system("git add .")
+  # Si hay cambios nuevos los guarda y sube; si ya estaba al día, continúa igual a Firebase
+  if system("git diff --cached --quiet")
+    puts "ℹ️ No había cambios nuevos pendientes en Git."
+  else
+    system("git commit -m \"#{msg}\"") && system("git push origin main")
+    puts "✅ Código respaldado en GitHub."
+  end
+
+  puts "\n2/2 🔥 Publicando web en vivo en Firebase Hosting..."
+  if system("firebase deploy --only hosting")
+    puts "\n🚀 ¡DESPLIEGUE COMPLETO! Tu web ya está actualizada en:"
+    puts "   👉 https://sufodap-store.web.app"
+  else
+    puts "\n❌ Hubo un error al subir a Firebase. Verifica tu sesión con 'firebase login'."
   end
 end
 
@@ -449,7 +466,7 @@ loop do
   puts "3. Actualizar precio en catálogo web"
   puts "4. Auditar HTML, enlaces y fotos pendientes"
   puts "5. Generar sitemap.xml y robots.txt"
-  puts "6. Subir cambios a GitHub (Deploy)"
+  puts "6. Subir cambios a GitHub y Firebase (Deploy Total)"
   puts "7. Salir"
   print "Elige una opción (1-7): "
 
@@ -459,9 +476,9 @@ loop do
   when "3" then actualizar_precio
   when "4" then auditar_web_y_fotos
   when "5" then generar_seo
-  when "6" then publicar_github
+  when "6" then publicar_produccion
   when "7"
-    puts "👋 ¡Nos vemos!"
+    puts "👋 ¡Nos vemos Santiago!"
     break
   else
     puts "❌ Opción no válida."
