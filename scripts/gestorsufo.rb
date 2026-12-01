@@ -1,6 +1,6 @@
 # ==============================================================================
-# Gestor Interactivo de Tienda SUFODAP v3.0 (Ruby POO + Cotizador Pro + DevOps)
-# Ejecutar con: ruby scripts/gestor_sufodap.rb
+# Gestor Interactivo SUFODAP (scripts/gestorsufo.rb)
+# Ejecutar con: ruby scripts/gestorsufo.rb
 # ==============================================================================
 
 require "json"
@@ -9,18 +9,17 @@ require "fileutils"
 RUTA_CATALOGO  = "js/catalogo-destacado.js"
 CARPETA_COTIZ  = "scripts/cotizaciones"
 ARCHIVO_HIST   = "scripts/historial_cotizaciones.json"
+ARCHIVO_FOTOS  = "scripts/fotos_pendientes.txt"
 
-# Helper global para formatear moneda en pesos colombianos
 def formatear_cop(numero)
   texto = numero.to_i.to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1.').reverse
   "$#{texto}"
 end
 
 # ==============================================================================
-# CLASE COTIZACION (Programación Orientada a Objetos en Ruby)
+# CLASE COTIZACION
 # ==============================================================================
 class Cotizacion
-  # attr_accessor crea automáticamente los métodos para leer y modificar atributos
   attr_accessor :codigo, :fecha, :cliente, :ciudad, :items, :envio, :armado, :descuento
 
   def initialize(cliente, ciudad)
@@ -60,7 +59,6 @@ class Cotizacion
     (subtotal_productos - @descuento) - costo_total
   end
 
-  # Genera el texto listo para copiar y pegar en WhatsApp
   def generar_texto_whatsapp
     lineas = []
     lineas << "*COTIZACIÓN OFICIAL SUFODAP* 🖥️"
@@ -86,7 +84,6 @@ class Cotizacion
     lineas.join("\n")
   end
 
-  # Genera un documento HTML profesional listo para imprimir o guardar como PDF
   def exportar_html
     FileUtils.mkdir_p(CARPETA_COTIZ)
     ruta_archivo = "#{CARPETA_COTIZ}/#{@codigo}.html"
@@ -181,7 +178,6 @@ class Cotizacion
     ruta_archivo
   end
 
-  # Guarda un registro histórico en formato JSON
   def guardar_en_historial
     historial = File.exist?(ARCHIVO_HIST) ? JSON.parse(File.read(ARCHIVO_HIST, encoding: "UTF-8")) : []
 
@@ -200,7 +196,7 @@ class Cotizacion
 end
 
 # ==============================================================================
-# FUNCIONES DEL MENÚ PRINCIPAL
+# FUNCIONES DEL MENÚ
 # ==============================================================================
 
 def armar_cotizacion_pro
@@ -281,7 +277,6 @@ def armar_cotizacion_pro
 
   return if cot.items.empty?
 
-  # Cargos adicionales y descuentos
   print "\n🔧 ¿Cobrar ensamble / instalación? (solo números, Enter para $0): "
   cot.armado = gets.chomp.gsub(/\D/, "").to_i
 
@@ -291,7 +286,6 @@ def armar_cotizacion_pro
   print "🏷️ ¿Aplicar algún descuento? (solo números, Enter para $0): "
   cot.descuento = gets.chomp.gsub(/\D/, "").to_i
 
-  # Guardar en historial JSON y exportar documento HTML/PDF
   cot.guardar_en_historial
   ruta_html = cot.exportar_html
 
@@ -354,8 +348,9 @@ def actualizar_precio
   puts "✅ Actualizado: #{nombre} -> #{nuevo_precio}"
 end
 
-def auditar_web
-  puts "\n🔎 Auditando HTML e imágenes..."
+# Auditoría unificada: revisa enlaces HTML + genera lista de fotos pendientes
+def auditar_web_y_fotos
+  puts "\n🔎 1. AUDITANDO ENLACES Y CONFIGURACIÓN EN HTML..."
   Dir.glob("*.html").each do |archivo|
     html = File.read(archivo, encoding: "UTF-8")
     puts "  ⚠️  #{archivo}: Tiene 'TU_API_KEY' sin reemplazar." if html.include?("TU_API_KEY")
@@ -368,6 +363,50 @@ def auditar_web
     end
     puts rotas.empty? ? "  ✅ #{archivo}: OK" : "  ❌ #{archivo}: Faltan -> #{rotas.uniq.join(', ')}"
   end
+
+  puts "\n📸 2. AUDITANDO IMÁGENES DEL CATÁLOGO..."
+  unless File.exist?(RUTA_CATALOGO)
+    puts "❌ No se encontró #{RUTA_CATALOGO}"
+    return
+  end
+
+  contenido = File.read(RUTA_CATALOGO, encoding: "UTF-8")
+  bloques   = contenido.scan(/\{[^{}]*imagen:\s*"[^"]+"[^{}]*\}/m)
+
+  encontradas = []
+  faltantes   = []
+
+  bloques.each do |bloque|
+    nombre    = bloque[/nombre:\s*"([^"]+)"/, 1] || "Sin nombre"
+    categoria = bloque[/categoria:\s*"([^"]+)"/, 1] || "Sin categoría"
+    imagen    = bloque[/imagen:\s*"([^"]+)"/, 1]
+
+    if File.exist?(imagen)
+      encontradas << { nombre: nombre, categoria: categoria, imagen: imagen }
+    else
+      faltantes << { nombre: nombre, categoria: categoria, imagen: imagen }
+    end
+  end
+
+  puts "  • Total productos en catálogo : #{bloques.size}"
+  puts "  ✅ Con foto real cargada      : #{encontradas.size}"
+  puts "  ⚠️  Con logo provisional      : #{faltantes.size}"
+
+  File.open(ARCHIVO_FOTOS, "w", encoding: "UTF-8") do |archivo|
+    archivo.puts "LISTA DE IMÁGENES PENDIENTES POR SUBIR (#{faltantes.size} en total)"
+    archivo.puts "Guarda cada imagen con el nombre y carpeta exacta que aparece abajo:\n\n"
+
+    faltantes.group_by { |item| item[:categoria] }.each do |categoria, lista|
+      archivo.puts "=== #{categoria.upcase} (#{lista.size}) ==="
+      lista.each do |item|
+        archivo.puts "  [ ] #{item[:nombre]}"
+        archivo.puts "      Ruta esperada: #{item[:imagen]}"
+      end
+      archivo.puts ""
+    end
+  end
+
+  puts "  📄 Lista actualizada guardada en '#{ARCHIVO_FOTOS}'."
 end
 
 def generar_seo
@@ -399,16 +438,16 @@ def publicar_github
 end
 
 # ==============================================================================
-# BUCLE DEL MENÚ
+# BUCLE DEL MENÚ PRINCIPAL
 # ==============================================================================
 loop do
   puts "\n=========================================="
-  puts "     🛠️  PANEL RUBY v3.0 - SUFODAP"
+  puts "       🛠️  GESTOR SUFODAP - RUBY"
   puts "=========================================="
   puts "1. Armar cotización Pro (WhatsApp + PDF + Historial)"
   puts "2. Ver historial de cotizaciones"
   puts "3. Actualizar precio en catálogo web"
-  puts "4. Auditar HTML y enlaces"
+  puts "4. Auditar HTML, enlaces y fotos pendientes"
   puts "5. Generar sitemap.xml y robots.txt"
   puts "6. Subir cambios a GitHub (Deploy)"
   puts "7. Salir"
@@ -418,11 +457,11 @@ loop do
   when "1" then armar_cotizacion_pro
   when "2" then ver_historial_cotizaciones
   when "3" then actualizar_precio
-  when "4" then auditar_web
+  when "4" then auditar_web_y_fotos
   when "5" then generar_seo
   when "6" then publicar_github
   when "7"
-    puts "👋 ¡Nos vemos Santiago!"
+    puts "👋 ¡Nos vemos!"
     break
   else
     puts "❌ Opción no válida."
